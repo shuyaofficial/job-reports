@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja" data-job="site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>サイト分析 2026-12-02</title>
+<style>
+:root{--paper:#fcfbf9;--surface:#ffffff;--ink:#211e19;--ink-2:#625b50;--rule:#e3ded3;--strong:#211e19;--good:#1f6b4a;--warn:#8a5208;--bad:#a3302a;--on:#ffffff;--accent:#2c4a8a;--accent-soft:#e9eef8;--line:var(--rule);--ok:var(--good);--body:var(--sans);}
+[data-job="ronbun"]{--accent:#2c4a8a;--accent-soft:#e9eef8}
+[data-job="keizai"]{--accent:#8f2f2a;--accent-soft:#f7eae8}
+[data-job="vendor"]{--accent:#1d6652;--accent-soft:#e6f2ee}
+[data-job="site"]{--accent:#8a5210;--accent-soft:#f6ecdd}
+[data-job="private"]{--accent:#5b3f7a;--accent-soft:#f0eaf6}
+@media (prefers-color-scheme:dark){:root{--paper:#181613;--surface:#211e1a;--ink:#efe9de;--ink-2:#b3ab9b;--rule:#3a352c;--strong:#efe9de;--good:#7fd0a4;--warn:#e9b565;--bad:#f09a92;--on:#181613;--accent:#9db6ee;--accent-soft:#232b3d;color-scheme:dark}[data-job="ronbun"]{--accent:#9db6ee;--accent-soft:#232b3d}[data-job="keizai"]{--accent:#eaa29b;--accent-soft:#3a2523}[data-job="vendor"]{--accent:#84cdb5;--accent-soft:#1d302a}[data-job="site"]{--accent:#e2b477;--accent-soft:#33291b}[data-job="private"]{--accent:#c9b0e6;--accent-soft:#2d2438}}
+
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;--head:var(--serif)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.page{max-width:720px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+b{font-weight:700}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:8px;border-bottom:3px double var(--strong)}
+.mast .job{font-family:var(--head);font-weight:700;font-size:17px;color:var(--accent)}
+.mast time{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-size:27px;line-height:1.5;margin:20px 0 6px}
+.deck{color:var(--ink-2);font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+h2 .count{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-left:10px;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2)}
+/* 選別の一覧（先に読むなら・全部の一覧） */
+.tri{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tri li{border-bottom:1px solid var(--rule)}
+.tri a{display:grid;grid-template-columns:1.7em 1fr auto;gap:2px 8px;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none}
+.tri .no{font-family:var(--head);font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.tri b{display:block;line-height:1.5}
+.tri .sub{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.tri .tag{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tri a:hover b,.tri a:focus-visible b{text-decoration:underline}
+.star{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* グラフ（SVG） */
+.charts{display:grid;gap:8px 32px}
+.charts h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.chart{display:block;width:100%;max-width:400px;height:auto}
+.chart text{font:13px var(--sans);fill:var(--ink)}
+.chart .n{font-weight:700}
+.chart .legend{font-size:12px;fill:var(--ink-2)}
+.chart rect{fill:var(--accent)}
+.chart rect.g{fill:var(--good)} .chart rect.l{fill:var(--bad)} .chart rect.m{fill:var(--ink-2)}
+.chart a:hover text,.chart a:focus-visible text{text-decoration:underline}
+@media (min-width:640px){.charts.two{grid-template-columns:1fr 1fr}}
+/* 1 件ぶん */
+.item{padding:26px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 2px;font-size:14px;color:var(--ink-2)}
+.item .meta .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.item h3{font-size:21px}
+.concl{margin:6px 0 12px}
+.num{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px}
+.num b{font-family:var(--head);font-size:34px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:0 28px}
+.src{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+.item .src{margin-top:0}
+/* 流れの図: 困りごと → やったこと → 結果 */
+.flow3{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:stretch;margin:0 0 6px}
+.flow3>div{border:1px solid var(--rule);padding:8px 8px 9px;font-size:13px;line-height:1.6;background:var(--surface)}
+.flow3 b{display:block;font-size:12px;color:var(--ink-2);margin-bottom:2px}
+.flow3 .key{border-color:var(--accent);background:var(--accent-soft)}
+.flow3 .key b{color:var(--accent)}
+.flow3 i,.omoteura i{align-self:center;justify-self:center;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink-2)}
+/* 経済の裏側: 表と裏、得をする側・困る側 */
+.kind{margin:44px 0 0;padding-top:12px;border-top:1px solid var(--strong);font-size:14px;font-weight:700;color:var(--accent)}
+.case h2{border:0;margin:4px 0 8px;padding:0;font-size:23px}
+.omoteura{display:grid;grid-template-columns:1fr 14px 1.15fr;align-items:stretch;margin:4px 0 16px}
+.omoteura>div{padding:10px 10px 11px;font-size:14px;line-height:1.65;border:1px solid var(--rule);background:var(--surface)}
+.omoteura b{display:block;font-size:12px;margin-bottom:2px}
+.omoteura .omote{color:var(--ink-2)}
+.omoteura .ura{border-color:var(--accent);background:var(--accent-soft)}
+.omoteura .ura b{color:var(--accent)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.sides section{border-top:3px solid var(--good);padding-top:8px;min-width:0}
+.sides section:only-child{grid-column:1/-1}
+.sides .lose{border-top-color:var(--bad)}
+.sides h3{font-family:var(--sans);font-size:14px;color:var(--good);margin:0 0 4px}
+.sides .lose h3{color:var(--bad)}
+.sides ul,.mixed ul{list-style:none;margin:0;padding:0}
+.sides li,.mixed li{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink-2)}
+.sides li b,.mixed li b{display:block;font-size:14px;color:var(--ink)}
+.mixed{border-top:3px solid var(--rule);padding-top:8px;margin:0 0 8px}
+.mixed h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.lesson{margin:14px 0 6px;padding-left:14px;border-left:3px solid var(--accent);font-family:var(--head);font-size:19px;line-height:1.6}
+/* 論文の流れ（くわしく読むの中） */
+.flow{margin:0;border-top:1px solid var(--rule)}
+.flow>div{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow dt{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.95}
+.flow dd{margin:0;font-size:15px;line-height:1.75}
+.flow .key{background:var(--accent-soft);margin:0 -10px;padding:10px;border-bottom-color:transparent}
+.flow .key dt{color:var(--accent)}
+/* たたんだ長文 */
+.more summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);cursor:pointer}
+.more[open] summary{color:var(--ink-2)}
+.more h4{font-family:var(--sans);font-size:14px;margin:14px 0 2px}
+.more p{font-size:15px;margin:0 0 10px}
+/* ベンダー週次: 早見表と詳細 */
+.points{margin:0;padding-left:1.3em}.points li{margin:8px 0}
+.caveat{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;line-height:1.6}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--strong)}
+.board tr.grp th{font-size:13px;color:var(--ink-2);padding-top:18px}
+.board td:last-child,.board th:last-child{padding-right:0}
+.board td{white-space:nowrap}
+.quiet{color:var(--ink-2)}
+.sev{white-space:nowrap;font-weight:700}
+.sev::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:currentColor}
+.sev.crit{color:var(--bad)} .sev.high{color:var(--warn)} .sev.med{color:var(--ink-2)}
+.cmp{min-width:600px}
+.vend{margin:22px 0 0;scroll-margin-top:12px}
+.vend h3{font-family:var(--sans);font-size:17px}
+.vend ul{margin:6px 0 0;padding-left:1.2em}.vend li{margin:6px 0;font-size:15px}
+/* サイト分析: 話題ごとの記事 */
+.source{scroll-margin-top:12px}
+.row{padding:12px 0 2px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:16px;line-height:1.55}
+.row h3 a{color:var(--ink)}
+.row .sub{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.row .tags{font-size:13px;color:var(--ink-2)}
+/* きょうのまとめ（目次） */
+.front h2 a{color:var(--accent);text-decoration:none}
+.front .say{font-family:var(--head);font-size:18px;line-height:1.6;margin:0 0 8px}
+.tops{margin:0;padding-left:1.3em}.tops li{margin:6px 0}
+.go{margin:8px 0 0;font-size:14px}
+.hist h3{font-size:17px;margin:22px 0 6px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+.idx a{font-weight:600;font-variant-numeric:tabular-nums}
+.idx .say{flex:1 1 100%;font-size:13px;color:var(--ink-2);line-height:1.6}
+.due{font-size:13px;color:var(--ink-2)}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 8px;white-space:nowrap}
+.c-ok{color:var(--good)} .c-wait{color:var(--warn)} .c-no{color:var(--ink-2)}
+/* 印・図・数字のタイル・区画 */
+.mast .only{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;margin-left:8px;white-space:nowrap}
+.fig{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font:12px var(--sans);fill:var(--ink-2)}
+.fig .v{font-weight:700;fill:var(--ink);font-size:13px}
+.fig .on{fill:var(--accent);stroke:var(--accent)}
+.fig .mid{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .off{fill:none;stroke:var(--rule);stroke-dasharray:4 3}
+.fig .onv{fill:var(--paper);font-weight:700;font-size:13px}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2}
+.fig .dot{fill:var(--accent)}
+.fig .axis{stroke:var(--rule);stroke-width:1}
+.fig .bar{fill:var(--accent)} .fig .bar.now{fill:var(--accent-soft);stroke:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:14px 0 6px}
+.tiles .num{margin:0}
+.tiles .num b{font-size:26px}
+table.plain td:last-child,table.plain th:last-child{text-align:right;white-space:nowrap}
+table.plain th,table.plain td:first-child{white-space:nowrap}
+table.wide{min-width:560px}
+table.wide td{white-space:nowrap}
+.front h2 .count{display:inline-block}
+table.kv th{white-space:nowrap;padding-right:16px}
+.todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{display:grid;grid-template-columns:1.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"□";color:var(--accent)}
+.private-zone{margin-top:56px;padding-top:8px;border-top:3px double var(--strong)}
+.private-zone>h2{border:0;margin:8px 0 0;padding:0}
+.private-zone>.deck{margin-bottom:8px}
+.private-zone .front:first-of-type h2{margin-top:24px}
+.bots{margin-top:44px;padding-top:12px;border-top:1px solid var(--strong)}
+.bots h3{margin-top:0}
+/* 末尾 */
+.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><span class="job">サイト分析</span><time>2026年12月2日(水)</time></header>
+<h1>AIエージェントの業務利用と安全な設計が中心の日</h1>
+<p class="deck">記事 14 本・7 サイト・先に読むなら 3 本</p>
+<h2>先に読むなら</h2>
+<ol class="tri">
+<li><a href="#a3"><span class="no">1</span><span><b>AIエージェントの違反行動を論理検証で防ぐAWSサービスのプレビュー公開</b><span class="sub">プロンプト頼みでなく、ルールを仕組みで強制する選択肢（ITmedia AI+）</span></span><span class="tag"></span></a></li>
+<li><a href="#a12"><span class="no">2</span><span><b>AIエージェントに適したAPI設計の6条件と、仕様・エラー・権限の見直し指針</b><span class="sub">エージェントが安全に動くためのAPI設計指針を6点で整理（CodeZine）</span></span><span class="tag"></span></a></li>
+<li><a href="#a13"><span class="no">3</span><span><b>AIエージェント時代のSREの役割。自動化の範囲と人間の承認の線引き</b><span class="sub">AIに任せる範囲と人間が判断する線引きが具体的（Qiita）</span></span><span class="tag"></span></a></li>
+</ol>
+<h2>きょうの内訳</h2>
+<div class="charts two"><div><h3>話題ごと（押すとその話題へ）</h3><svg class="chart" viewBox="0 0 360 168" role="img" aria-label="話題ごとの本数。開発・運用 4、AWS 4、AIエージェント 2、セキュリティ 2、業務ツール 1、社内教育 1"><a href="#t1"><text x="0" y="18">開発・運用</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">4</text></a><a href="#t2"><text x="0" y="46">AWS</text><rect x="126" y="35" width="190" height="14"/><text class="n" x="324" y="46">4</text></a><a href="#t3"><text x="0" y="74">AIエージェント</text><rect x="126" y="63" width="95" height="14"/><text class="n" x="229" y="74">2</text></a><a href="#t4"><text x="0" y="102">セキュリティ</text><rect x="126" y="91" width="95" height="14"/><text class="n" x="229" y="102">2</text></a><a href="#t5"><text x="0" y="130">業務ツール</text><rect x="126" y="119" width="48" height="14"/><text class="n" x="182" y="130">1</text></a><a href="#t6"><text x="0" y="158">社内教育</text><rect x="126" y="147" width="48" height="14"/><text class="n" x="182" y="158">1</text></a></svg></div><div><h3>サイトごと</h3><svg class="chart" viewBox="0 0 360 196" role="img" aria-label="サイトごとの本数。ITmedia AI+ 5、Dev.to 2、DevelopersIO 2、Publickey 2、CodeZine 1、Qiita 1、はてブIT 1"><text x="0" y="18">ITmedia AI+</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">5</text><text x="0" y="46">Dev.to</text><rect x="126" y="35" width="76" height="14"/><text class="n" x="210" y="46">2</text><text x="0" y="74">DevelopersIO</text><rect x="126" y="63" width="76" height="14"/><text class="n" x="210" y="74">2</text><text x="0" y="102">Publickey</text><rect x="126" y="91" width="76" height="14"/><text class="n" x="210" y="102">2</text><text x="0" y="130">CodeZine</text><rect x="126" y="119" width="38" height="14"/><text class="n" x="172" y="130">1</text><text x="0" y="158">Qiita</text><rect x="126" y="147" width="38" height="14"/><text class="n" x="172" y="158">1</text><text x="0" y="186">はてブIT</text><rect x="126" y="175" width="38" height="14"/><text class="n" x="172" y="186">1</text></svg></div></div>
+<section id="t1" class="source"><h2>開発・運用<span class="count">4 本</span></h2>
+<article class="row" id="a5"><h3><a href="https://kn.itmedia.co.jp/kn/article/2612/02/2000003595/" target="_blank" rel="noopener noreferrer">清水建設がAIエージェントを2カ月で内製開発し、作業時間を大幅短縮した事例</a></h3>
+<p class="sub">ITmedia AI+・清水建設は「月200分の作業を10分に短縮」するAIエージェントをどう内製開発した？</p>
+<details class="more"><summary>くわしく読む</summary><p>清水建設は、AIエージェントの業務適用先を見極めるため、2カ月で5つのエージェントを内製開発した。その結果、月200分かかっていた作業を10分に短縮できると試算している。記事では、内製開発を選んだ狙いと、構築を通じて見えた全社展開に向けた課題が扱われている。</p><p class="tags">#aiエージェント</p></details></article>
+<article class="row" id="a7"><h3><a href="https://dev.to/javz/a-practical-guide-to-engineering-with-ai-agents-442j" target="_blank" rel="noopener noreferrer">AIエージェントに実装を任せ、人間が設計やレビューに注力する開発手法の解説</a></h3>
+<p class="sub">Dev.to・A Practical Guide to Engineering with AI Agents</p>
+<details class="more"><summary>くわしく読む</summary><p>ソフトウェアエンジニアの仕事は過去5年で大きく変わり、AIエージェントを前提とした開発への移行が進んでいると考えられます。本記事は、エージェントに実装を任せつつ人間が設計・検証・レビューに注力する実務的な進め方を解説するものと推測されます。本文が途中で切れているため詳細は不明ですが、チームの開発プロセスやコード品質の担保に関心のある現場エンジニアにとって、導入の参考になる内容だと思われます。</p><p class="tags">#ai-agent #ai #agents #learning #programming</p></details></article>
+<article class="row" id="a12"><h3><a href="https://codezine.jp/article/detail/29907" target="_blank" rel="noopener noreferrer">AIエージェントに適したAPI設計の6条件と、仕様・エラー・権限の見直し指針</a> <span class="star">注目</span></h3>
+<p class="sub">CodeZine・AIエージェントはAPIのどこで迷うのか？ 仕様・エラー・権限から押さえたいプロダクトの6条件</p>
+<details class="more"><summary>くわしく読む</summary><p>AIエージェントは、仕様に書かれていない能力を知ることができず、曖昧な定義を推測で補い、失敗時には同じ呼び出しを繰り返してしまうため、人間の開発者が経験で埋めていた隙間が事故につながるという課題を扱っています。記事は連載最終回として、AX（Agent Experience）を支えるプロダクトの条件を「発見可能性・理解可能性・一貫性・安全性・回復可能性・検証可能性」の6点に整理し、API設計で押さえるべき具体的な指針を示しています。実務では、エージェントが安全に自律動作できるよう、仕様・エラー応答・権限設計を見直す際のチェックリストとして活用できそうです。</p><p class="tags">#aiエージェント</p></details></article>
+<article class="row" id="a13"><h3><a href="https://qiita.com/ASTRA_HB/items/6d9c02747a61f2d1fd58" target="_blank" rel="noopener noreferrer">AIエージェント時代のSREの役割。自動化の範囲と人間の承認の線引き</a> <span class="star">注目</span></h3>
+<p class="sub">Qiita・アプリの裏側を守る仕事は、AIでどう変わる？――AIに任せていいこと、任せてはいけないこと</p>
+<details class="more"><summary>くわしく読む</summary><p>AIが自分で状況を判断して操作まで行う「AIエージェント」の登場により、アプリを安定稼働させるSRE（サイト信頼性エンジニアリング）の仕事にも変化が生じている。本記事は、AIに原因調査や復旧案の作成を任せる一方、実行可否の判断は別のチェック機構と人間・組織が担うべきだと説く。具体的には「正解がわかることと実行してよいことは別」「AIの推論と決定済み手順の役割を分ける」「どこまで自動化するかのルールは人間が設計する」という3つの指針を示している。実務では、条件を満たす安全な復旧だけを自動実行し、影響の大きい変更は人間の承認を待つ仕組みづくりが今後のSREの中心的業務になると読める。</p><p class="tags">#aiエージェント #SRE #AI #生成AI #インフラ #運用</p></details></article></section>
+<section id="t2" class="source"><h2>AWS<span class="count">4 本</span></h2>
+<article class="row" id="a8"><h3><a href="https://dev.classmethod.jp/articles/reinvent2026-report-tnc332-agentcore-identity-lab/" target="_blank" rel="noopener noreferrer">Cognito発行のJWTを検証し、認証済みの呼び出しだけに応答するAIエージェントのラボ報告</a></h3>
+<p class="sub">DevelopersIO・【レポート】 Cognito の JWT を持つ呼び出しだけに応答する AI エージェントを AgentCore で作るラボに参加してきました #AWSreInvent</p>
+<details class="more"><summary>くわしく読む</summary><p>AWS re:Invent 2026のラボ「Secure AI Agent Access with AgentCore Identity」の参加レポートで、Amazon Cognitoが発行するJWTを検証し、認証済みの呼び出しにのみ応答するAIヘルプデスクエージェントをAgentCoreで構築する方法を扱っています。エージェントへのアクセス制御を認証基盤と連携させる実装パターンであり、社内向けAIエージェントの公開範囲を制限したいエンジニアにとって実務で参考になります。本文は短いため、具体的な設定手順や実装の詳細は推測の域を出ません。</p><p class="tags">#ai-agent</p></details></article>
+<article class="row" id="a9"><h3><a href="https://dev.classmethod.jp/articles/autonomous-multi-agent-system-for-manufacturing-live-demo-with-kiro/" target="_blank" rel="noopener noreferrer">風力発電機工場の異常対応をマルチエージェントで自動化したライブデモの報告</a></h3>
+<p class="sub">DevelopersIO・【レポート】 「Autonomous Multi-Agent system for Manufacturing: Live Demo with Kiro」に参加してきました #AWSreInvent</p>
+<details class="more"><summary>くわしく読む</summary><p>AWS re:Invent 2026のセッション「Autonomous Multi-Agent system for Manufacturing: Live Demo with Kiro」のレポートです。風力発電機工場の異常対応をAIエージェントで自動化するライブデモが紹介されており、異常の検知から診断、計画立案までを68秒で完了した実例が示されています。あわせて、Kiroを使うことで開発期間を数ヶ月から数日に短縮できるという活用方法も取り上げられています。製造業における自律型マルチエージェントの実務応用を考える際の参考になる内容です。</p><p class="tags">#aiエージェント</p></details></article>
+<article class="row" id="a10"><h3><a href="https://www.publickey1.jp/blog/26/awsamazon_ergoai.html" target="_blank" rel="noopener noreferrer">AWSの独自オープンウェイトモデル公開の速報。本文が途中までで詳細は不明</a></h3>
+<p class="sub">Publickey・［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル</p>
+<details class="more"><summary>くわしく読む</summary><p>AWSがre:Invent 2026のCEOキーノートで、独自開発のオープンウェイトモデル「Amazon Ergo」を公開したと報じられています。ソフトウェア開発やAIエージェント向けに最適化された推論モデルで、エージェント型の作業における精度と効率の向上が狙いとみられます。記事本文が途中で切れているため、具体的なベンチマーク結果や提供形態、ライセンス条件は確認できず、実務での導入判断には公式発表の確認が必要です。</p><p class="tags">#aiエージェント #AWS #クラウド #機械学習_AI</p></details></article>
+<article class="row" id="a11"><h3><a href="https://www.publickey1.jp/blog/26/awsproject_c2ailean.html" target="_blank" rel="noopener noreferrer">AIが仕様とコードからLeanコードを生成し、形式的にバグを検証する新プロジェクト</a></h3>
+<p class="sub">Publickey・［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証</p>
+<details class="more"><summary>くわしく読む</summary><p>AWSが「re:Invent 2026」で発表した「Project C2」は、AIエージェントが仕様とコードからLeanコードを生成し、数学的な論理検証によって極めて稀にしか起きないバグも発見・修正する仕組みです。従来のテストでは捉えにくい不具合を形式的に証明しようとする点が特徴です。実務では、決済や認証など高い信頼性が求められる領域で、形式検証をAIが支援する開発フローへの応用が見込まれます。ただし、本文が途中までしか示されていないため、対象範囲や導入条件の詳細は推測を含みます。</p><p class="tags">#aiエージェント #AWS #クラウド #ソフトウェアテスト_品質 #機械学習_AI #開発ツール</p></details></article></section>
+<section id="t3" class="source"><h2>AIエージェント<span class="count">2 本</span></h2>
+<article class="row" id="a1"><h3><a href="https://www.itmedia.co.jp/news/article/2612/02/2000003618/" target="_blank" rel="noopener noreferrer">MetaのAIエージェント搭載の小型ガジェット。米国で発売、他地域は未発表</a></h3>
+<p class="sub">ITmedia AI+・Metaのたまごっちのような「Muse Charm」、299ドルで発売</p>
+<details class="more"><summary>くわしく読む</summary><p>MetaがパーソナルAIエージェント「Muse」を搭載した小型ガジェット「Muse Charm」を米国で299ドル（約4万8000円）で発売した。小型タッチスクリーン、カメラ、指紋センサーを備え、Verizonの5G通信が1年間無料で付く。米国以外での販売時期は未発表で、AIエージェント搭載のハードウェアが実用的にどう使われるかが今後の注目点になりそうだ。</p><p class="tags">#aiエージェント</p></details></article>
+<article class="row" id="a14"><h3><a href="https://developers.freee.co.jp/entry/remote-2026" target="_blank" rel="noopener noreferrer">freee社のエンジニアが構築した自律型AIエージェント環境の紹介記事</a></h3>
+<p class="sub">はてブIT・突撃！隣の自律型AIエージェント環境 2026 - freee Developers Hub</p>
+<details class="more"><summary>くわしく読む</summary><p>freee Developers Advent Calendar 2026の2日目記事で、著者jaxx氏は毎年恒例の「隣の環境」紹介を今年は自律型AIエージェント環境に切り替え、各エンジニアがプライベートや社内で構築したエージェント環境を紹介する企画とみられます。本文は途中までしか入力されていないため、個々の技術的な課題や解決策の詳細は確認できません。それでも、実務エンジニアが自律型エージェントを日常の開発環境にどう組み込んでいるかを知る参考になりそうです。</p><p class="tags">#aiエージェント #テクノロジー #あとで読む</p></details></article></section>
+<section id="t4" class="source"><h2>セキュリティ<span class="count">2 本</span></h2>
+<article class="row" id="a3"><h3><a href="https://www.itmedia.co.jp/news/article/2612/02/2000003614/" target="_blank" rel="noopener noreferrer">AIエージェントの違反行動を論理検証で防ぐAWSサービスのプレビュー公開</a> <span class="star">注目</span></h3>
+<p class="sub">ITmedia AI+・AWS、AIエージェントのルール違反を自動推論で防ぐ「AWS Greenlight」をプレビュー公開</p>
+<details class="more"><summary>くわしく読む</summary><p>AWSは、AIエージェントが企業ルールに違反しないよう制御する新サービス「AWS Greenlight」をプレビュー公開した。数理論理を用いた自動推論でルールの有効性を検証し、実行時に違反するツール呼び出しを外部からブロックする仕組みだ。ルールは自然言語で記述でき、Salesforceなどが検証・導入を進めている。エージェントの業務利用において、プロンプトだけに頼らないガードレール設計の実務的な選択肢になりうる。</p><p class="tags">#aiエージェント</p></details></article>
+<article class="row" id="a6"><h3><a href="https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj" target="_blank" rel="noopener noreferrer">LLM向けのリクエスト数制限の穴と、API予算を守る4段階の防御策</a></h3>
+<p class="sub">Dev.to・One Unprotected AI Endpoint Can Drain Your Startup&#x27;s API Budget Overnight</p>
+<details class="more"><summary>くわしく読む</summary><p>標準的なリクエスト数ベースのレート制限は、LLM エンドポイントには効果が薄いという問題を扱った記事です。わずか10リクエストのテストで、この防御の穴が実際に露呈したことを示しています。その上で、AI利用コストを上限内に抑えるための4段階の防御策を紹介しており、保護されていないエンドポイント1つで一晩のうちにAPI予算を使い切られるリスクへの対策として参考になります。</p><p class="tags">#llm #ai #security #startup #webdev</p></details></article></section>
+<section id="t5" class="source"><h2>業務ツール<span class="count">1 本</span></h2>
+<article class="row" id="a2"><h3><a href="https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news039.html" target="_blank" rel="noopener noreferrer">AWSのAIワークスペースに、AIと共同編集できるオフィス文書ツールが追加</a></h3>
+<p class="sub">ITmedia AI+・Excel、Word、パワポの牙城崩すか――AWS Quick、「AIと共同編集」できるOffice製品群追加</p>
+<details class="more"><summary>くわしく読む</summary><p>AWSのAIワークスペース「AWS Quick」に、AIエージェントと共同編集できる「Quick Docs」などのオフィスツール群が追加された。あわせて7業界向けの特化型カタログや、HPと連携したオフラインAI機能も加わる。Excel・Word・PowerPointの牙城に対し、AI前提の文書作業を切り替える動きとして注目される。実務では、社内文書作成やデータ整理をAIと並行して進める業務フローへの応用が見込まれる。</p><p class="tags">#aiエージェント</p></details></article></section>
+<section id="t6" class="source"><h2>社内教育<span class="count">1 本</span></h2>
+<article class="row" id="a4"><h3><a href="https://kn.itmedia.co.jp/kn/article/2612/02/2000003590/" target="_blank" rel="noopener noreferrer">生成AIの社員研修教材と進捗管理を無料で提供するサービスの紹介</a></h3>
+<p class="sub">ITmedia AI+・生成AI社員研修、70コース・795レッスンを無料提供　社員の進捗も無料で管理</p>
+<details class="more"><summary>くわしく読む</summary><p>生成AIの業務活用が広がる一方、集合研修や画一的なマニュアルでは職種や習熟度に合わせた教育が難しく、社内教育の設計・運用が課題になっている。この課題に対し、70コース・795レッスンからなる生成AI研修を無料で提供し、社員の進捗管理も無料で行えるサービスが登場した。社内教育の仕組みを低コストで整えたい企業にとって、導入の検討余地がある取り組みといえる。</p><p class="tags">#生成ai</p></details></article></section>
+<footer class="foot"><p>各サイトの公開記事へのリンクです。一言と話題の分け方は自動生成です。</p><p>作成 2026-12-02 12:15</p></footer>
+</div>
+</body>
+</html>
