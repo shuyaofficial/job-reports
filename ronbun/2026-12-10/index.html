@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja" data-job="ronbun">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>論文分析 2026-12-10</title>
+<style>
+:root{--paper:#fcfbf9;--surface:#ffffff;--ink:#211e19;--ink-2:#625b50;--rule:#e3ded3;--strong:#211e19;--good:#1f6b4a;--warn:#8a5208;--bad:#a3302a;--on:#ffffff;--accent:#2c4a8a;--accent-soft:#e9eef8;--line:var(--rule);--ok:var(--good);--body:var(--sans);}
+[data-job="ronbun"]{--accent:#2c4a8a;--accent-soft:#e9eef8}
+[data-job="keizai"]{--accent:#8f2f2a;--accent-soft:#f7eae8}
+[data-job="vendor"]{--accent:#1d6652;--accent-soft:#e6f2ee}
+[data-job="site"]{--accent:#8a5210;--accent-soft:#f6ecdd}
+[data-job="private"]{--accent:#5b3f7a;--accent-soft:#f0eaf6}
+@media (prefers-color-scheme:dark){:root{--paper:#181613;--surface:#211e1a;--ink:#efe9de;--ink-2:#b3ab9b;--rule:#3a352c;--strong:#efe9de;--good:#7fd0a4;--warn:#e9b565;--bad:#f09a92;--on:#181613;--accent:#9db6ee;--accent-soft:#232b3d;color-scheme:dark}[data-job="ronbun"]{--accent:#9db6ee;--accent-soft:#232b3d}[data-job="keizai"]{--accent:#eaa29b;--accent-soft:#3a2523}[data-job="vendor"]{--accent:#84cdb5;--accent-soft:#1d302a}[data-job="site"]{--accent:#e2b477;--accent-soft:#33291b}[data-job="private"]{--accent:#c9b0e6;--accent-soft:#2d2438}}
+
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;--head:var(--serif)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.page{max-width:720px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+b{font-weight:700}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:8px;border-bottom:3px double var(--strong)}
+.mast .job{font-family:var(--head);font-weight:700;font-size:17px;color:var(--accent)}
+.mast time{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-size:27px;line-height:1.5;margin:20px 0 6px}
+.deck{color:var(--ink-2);font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+h2 .count{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-left:10px;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2)}
+/* 選別の一覧（先に読むなら・全部の一覧） */
+.tri{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tri li{border-bottom:1px solid var(--rule)}
+.tri a{display:grid;grid-template-columns:1.7em 1fr auto;gap:2px 8px;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none}
+.tri .no{font-family:var(--head);font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.tri b{display:block;line-height:1.5}
+.tri .sub{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.tri .tag{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tri a:hover b,.tri a:focus-visible b{text-decoration:underline}
+.star{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* グラフ（SVG） */
+.charts{display:grid;gap:8px 32px}
+.charts h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.chart{display:block;width:100%;max-width:400px;height:auto}
+.chart text{font:13px var(--sans);fill:var(--ink)}
+.chart .n{font-weight:700}
+.chart .legend{font-size:12px;fill:var(--ink-2)}
+.chart rect{fill:var(--accent)}
+.chart rect.g{fill:var(--good)} .chart rect.l{fill:var(--bad)} .chart rect.m{fill:var(--ink-2)}
+.chart a:hover text,.chart a:focus-visible text{text-decoration:underline}
+@media (min-width:640px){.charts.two{grid-template-columns:1fr 1fr}}
+/* 1 件ぶん */
+.item{padding:26px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 2px;font-size:14px;color:var(--ink-2)}
+.item .meta .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.item h3{font-size:21px}
+.concl{margin:6px 0 12px}
+.num{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px}
+.num b{font-family:var(--head);font-size:34px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:0 28px}
+.src{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+.item .src{margin-top:0}
+/* 流れの図: 困りごと → やったこと → 結果 */
+.flow3{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:stretch;margin:0 0 6px}
+.flow3>div{border:1px solid var(--rule);padding:8px 8px 9px;font-size:13px;line-height:1.6;background:var(--surface)}
+.flow3 b{display:block;font-size:12px;color:var(--ink-2);margin-bottom:2px}
+.flow3 .key{border-color:var(--accent);background:var(--accent-soft)}
+.flow3 .key b{color:var(--accent)}
+.flow3 i,.omoteura i{align-self:center;justify-self:center;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink-2)}
+/* 経済の裏側: 表と裏、得をする側・困る側 */
+.kind{margin:44px 0 0;padding-top:12px;border-top:1px solid var(--strong);font-size:14px;font-weight:700;color:var(--accent)}
+.case h2{border:0;margin:4px 0 8px;padding:0;font-size:23px}
+.omoteura{display:grid;grid-template-columns:1fr 14px 1.15fr;align-items:stretch;margin:4px 0 16px}
+.omoteura>div{padding:10px 10px 11px;font-size:14px;line-height:1.65;border:1px solid var(--rule);background:var(--surface)}
+.omoteura b{display:block;font-size:12px;margin-bottom:2px}
+.omoteura .omote{color:var(--ink-2)}
+.omoteura .ura{border-color:var(--accent);background:var(--accent-soft)}
+.omoteura .ura b{color:var(--accent)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.sides section{border-top:3px solid var(--good);padding-top:8px;min-width:0}
+.sides section:only-child{grid-column:1/-1}
+.sides .lose{border-top-color:var(--bad)}
+.sides h3{font-family:var(--sans);font-size:14px;color:var(--good);margin:0 0 4px}
+.sides .lose h3{color:var(--bad)}
+.sides ul,.mixed ul{list-style:none;margin:0;padding:0}
+.sides li,.mixed li{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink-2)}
+.sides li b,.mixed li b{display:block;font-size:14px;color:var(--ink)}
+.mixed{border-top:3px solid var(--rule);padding-top:8px;margin:0 0 8px}
+.mixed h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.lesson{margin:14px 0 6px;padding-left:14px;border-left:3px solid var(--accent);font-family:var(--head);font-size:19px;line-height:1.6}
+/* 論文の流れ（くわしく読むの中） */
+.flow{margin:0;border-top:1px solid var(--rule)}
+.flow>div{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow dt{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.95}
+.flow dd{margin:0;font-size:15px;line-height:1.75}
+.flow .key{background:var(--accent-soft);margin:0 -10px;padding:10px;border-bottom-color:transparent}
+.flow .key dt{color:var(--accent)}
+/* たたんだ長文 */
+.more summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);cursor:pointer}
+.more[open] summary{color:var(--ink-2)}
+.more h4{font-family:var(--sans);font-size:14px;margin:14px 0 2px}
+.more p{font-size:15px;margin:0 0 10px}
+/* ベンダー週次: 早見表と詳細 */
+.points{margin:0;padding-left:1.3em}.points li{margin:8px 0}
+.caveat{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;line-height:1.6}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--strong)}
+.board tr.grp th{font-size:13px;color:var(--ink-2);padding-top:18px}
+.board td:last-child,.board th:last-child{padding-right:0}
+.board td{white-space:nowrap}
+.quiet{color:var(--ink-2)}
+.sev{white-space:nowrap;font-weight:700}
+.sev::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:currentColor}
+.sev.crit{color:var(--bad)} .sev.high{color:var(--warn)} .sev.med{color:var(--ink-2)}
+.cmp{min-width:600px}
+.vend{margin:22px 0 0;scroll-margin-top:12px}
+.vend h3{font-family:var(--sans);font-size:17px}
+.vend ul{margin:6px 0 0;padding-left:1.2em}.vend li{margin:6px 0;font-size:15px}
+/* サイト分析: 話題ごとの記事 */
+.source{scroll-margin-top:12px}
+.row{padding:12px 0 2px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:16px;line-height:1.55}
+.row h3 a{color:var(--ink)}
+.row .sub{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.row .tags{font-size:13px;color:var(--ink-2)}
+/* きょうのまとめ（目次） */
+.front h2 a{color:var(--accent);text-decoration:none}
+.front .say{font-family:var(--head);font-size:18px;line-height:1.6;margin:0 0 8px}
+.tops{margin:0;padding-left:1.3em}.tops li{margin:6px 0}
+.go{margin:8px 0 0;font-size:14px}
+.hist h3{font-size:17px;margin:22px 0 6px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+.idx a{font-weight:600;font-variant-numeric:tabular-nums}
+.idx .say{flex:1 1 100%;font-size:13px;color:var(--ink-2);line-height:1.6}
+.due{font-size:13px;color:var(--ink-2)}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 8px;white-space:nowrap}
+.c-ok{color:var(--good)} .c-wait{color:var(--warn)} .c-no{color:var(--ink-2)}
+/* 印・図・数字のタイル・区画 */
+.mast .only{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;margin-left:8px;white-space:nowrap}
+.fig{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font:12px var(--sans);fill:var(--ink-2)}
+.fig .v{font-weight:700;fill:var(--ink);font-size:13px}
+.fig .on{fill:var(--accent);stroke:var(--accent)}
+.fig .mid{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .off{fill:none;stroke:var(--rule);stroke-dasharray:4 3}
+.fig .onv{fill:var(--paper);font-weight:700;font-size:13px}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2}
+.fig .dot{fill:var(--accent)}
+.fig .axis{stroke:var(--rule);stroke-width:1}
+.fig .bar{fill:var(--accent)} .fig .bar.now{fill:var(--accent-soft);stroke:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:14px 0 6px}
+.tiles .num{margin:0}
+.tiles .num b{font-size:26px}
+table.plain td:last-child,table.plain th:last-child{text-align:right;white-space:nowrap}
+table.plain th,table.plain td:first-child{white-space:nowrap}
+table.wide{min-width:560px}
+table.wide td{white-space:nowrap}
+.front h2 .count{display:inline-block}
+table.kv th{white-space:nowrap;padding-right:16px}
+.todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{display:grid;grid-template-columns:1.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"□";color:var(--accent)}
+.private-zone{margin-top:56px;padding-top:8px;border-top:3px double var(--strong)}
+.private-zone>h2{border:0;margin:8px 0 0;padding:0}
+.private-zone>.deck{margin-bottom:8px}
+.private-zone .front:first-of-type h2{margin-top:24px}
+.bots{margin-top:44px;padding-top:12px;border-top:1px solid var(--strong)}
+.bots h3{margin-top:0}
+/* 末尾 */
+.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><span class="job">論文分析</span><time>2026年12月10日(木)</time></header>
+<h1>低遅延対話と動画制御が進展、評価の限界も明確に</h1>
+<p class="deck">論文 10 本・先に読むなら 3 本</p>
+<h2>先に読むなら</h2>
+<ol class="tri">
+<li><a href="#p1"><span class="no">1</span><span><b>公開された全二重音声対話</b><span class="sub">公開され実務で試せる音声対話基盤</span></span><span class="tag"></span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>言葉の指示を素早く設定へ変換</b><span class="sub">編成遅延を大幅に減らす実用手法</span></span><span class="tag"></span></a></li>
+<li><a href="#p7"><span class="no">7</span><span><b>プログラムで動画を精密に制御する</b><span class="sub">編集可能な制御で動画制作に直結する</span></span><span class="tag"></span></a></li>
+</ol>
+<h2>分野ごとの本数</h2>
+<svg class="chart" viewBox="0 0 360 140" role="img" aria-label="分野ごとの本数。画像・動画 5、評価 2、音声AI 1、ネットワーク 1、金融AI 1"><text x="0" y="18">画像・動画</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">5</text><text x="0" y="46">評価</text><rect x="126" y="35" width="76" height="14"/><text class="n" x="210" y="46">2</text><text x="0" y="74">音声AI</text><rect x="126" y="63" width="38" height="14"/><text class="n" x="172" y="74">1</text><text x="0" y="102">ネットワーク</text><rect x="126" y="91" width="38" height="14"/><text class="n" x="172" y="102">1</text><text x="0" y="130">金融AI</text><rect x="126" y="119" width="38" height="14"/><text class="n" x="172" y="130">1</text></svg>
+<h2>10 本の一覧</h2>
+<ol class="tri">
+<li><a href="#p1"><span class="no">1</span><span><b>公開された全二重音声対話</b></span><span class="tag">音声AI</span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>言葉の指示を素早く設定へ変換</b></span><span class="tag">ネットワーク</span></a></li>
+<li><a href="#p3"><span class="no">3</span><span><b>カメラ情報で空間を理解する</b></span><span class="tag">画像・動画</span></a></li>
+<li><a href="#p4"><span class="no">4</span><span><b>強さだけでは安全と言えない</b></span><span class="tag">評価</span></a></li>
+<li><a href="#p5"><span class="no">5</span><span><b>株価予測での大規模言語モデルの使い方</b></span><span class="tag">金融AI</span></a></li>
+<li><a href="#p6"><span class="no">6</span><span><b>対話の成否を途中で予測する</b></span><span class="tag">評価</span></a></li>
+<li><a href="#p7"><span class="no">7</span><span><b>プログラムで動画を精密に制御する</b></span><span class="tag">画像・動画</span></a></li>
+<li><a href="#p8"><span class="no">8</span><span><b>複数画像を扱う力はまだ弱い</b></span><span class="tag">画像・動画</span></a></li>
+<li><a href="#p9"><span class="no">9</span><span><b>共有状態で仮想空間の変化を保つ</b></span><span class="tag">画像・動画</span></a></li>
+<li><a href="#p10"><span class="no">10</span><span><b>遅延少なく服の試着を再現する</b></span><span class="tag">画像・動画</span></a></li>
+</ol>
+<h2>1 本ずつ</h2>
+<article class="item" id="p1">
+<p class="meta"><span class="no">1 / 10</span><span>音声AI</span><span class="star">注目</span></p>
+<h3>公開された全二重音声対話</h3>
+<p class="concl">遅延少なく自然な割り込みで道具利用も強い</p>
+<p class="num"><b>1.00秒</b><span>応答遅延</span></p>
+<div class="flow3"><div><b>困りごと</b>低遅延と自然な交代が両立しなかった</div><i></i><div><b>やったこと</b>常時起動の音声部と非同期の言語部を接続</div><i></i><div class="key"><b>結果</b>遅延1.00秒で最高水準の道具利用</div></div>
+<details class="more"><summary>くわしく読む</summary><p>オープンソースの全二重音声対話エージェントAmphionLiveを提案し、55.8k時間のデータセット、1.7B/4B/9Bモデル、コーディングエージェント向けハーネスを公開した。低遅延かつ自然なターン交代を維持し、オープンな全二重モデルで最高水準のツール利用性能を示した。</p><dl class="flow"><div><dt>背景</dt><dd>数分単位の複雑なタスク実行中も応答性を保つ必要がある一方、従来の単一モデル型や既存の全二重システムは、低遅延・音声とテキストの混在・非同期委譲・オープンな再現性を同時に満たせていなかった。</dd></div><div><dt>手法</dt><dd>interaction modelパラダイムに基づき、常時起動する高速な音声フロントエンドと非同期バックエンドLLMエージェントを組み合わせた。80msごとに発話・傾聴・ツール呼び出し・割り込み（yield）の判断を行うThinker-Talkerアーキテクチャを、公開済みテキストLLMへの軽量LoRA学習（3段階適応）で構築し、凍結したストリーミングTTSと組み合わせた。音声・入力テキスト・コード・正確な識別子の混在や途中修正に対応し、10言語の二チャンネル対話55.8k時間「EmiliaDuplex」を作成した。</dd></div><div class="key"><dt>結果</dt><dd>AmphionLive-1.0-9BはFull-Duplex-Bench v1.0で応答遅延1.00秒・早期割り込み率4.2%、v1.5でバックチャンネル継続率92.9%・割り込み成功率88.0%を記録し、v3、τ-Voice、VoiceBench、OpenAudioBenchでも低遅延・自然なターン交代と、評価されたオープンな全二重モデルをリードするツール利用性能を示した。</dd></div><div><dt>示唆</dt><dd>データ・モデル・DeepSeek Harness、Pi、Claude Code、Codex CLI等に統合可能なハーネスを公開することで、非同期委譲を備えたinteraction model向けの初の公開コーパスと再現可能なオープン基盤を提供した。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13684v1" target="_blank" rel="noopener noreferrer">AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</a><br>Jiaqi Li、Yutong Bian、Yanglin Zhang ほか・arXiv</p>
+</article>
+<article class="item" id="p2">
+<p class="meta"><span class="no">2 / 10</span><span>ネットワーク</span><span class="star">注目</span></p>
+<h3>言葉の指示を素早く設定へ変換</h3>
+<p class="concl">意図を正確に読み取り編成を速くした</p>
+<p class="num"><b>34.5ms</b><span>平均編成レイテンシ</span></p>
+<div class="flow3"><div><b>困りごと</b>自由な指示を正しく設定に変換できない</div><i></i><div><b>やったこと</b>抽出と検証と分散編成を組み合わせた</div><i></i><div class="key"><b>結果</b>レイテンシ59.2%削減、精度97.1%</div></div>
+<details class="more"><summary>くわしく読む</summary><p>LLM支援型の意図ベース・エッジフレームワーク「LIEF」は、自然言語の意図を高精度に解釈・検証し、軽量な分散制御で動的にネットワークポリシーへ変換できることを示した。従来手法比で編成レイテンシを大幅に削減しつつ、高い翻訳精度と資源効率を達成した。</p><dl class="flow"><div><dt>背景</dt><dd>意図ベースネットワーキング（IBN）は自然言語で意図を定義し、低レベル設定を不要にするものだが、自由形式の意図を解釈し、異種性と遅延制約のあるエッジ環境で正しく有効に実装可能なポリシーへ変換する問題は未解決である。</dd></div><div><dt>手法</dt><dd>LLMによる意図抽出・検証パイプラインと軽量・分散型編成を組み合わせたLIEFを提案。意図取得とLLM抽出、意味的検証と競合解決、ポリシー変換とエッジ編成、適応的フィードバックの4段階で閉ループ管理を行い、意味的整合性・実現可能性・編成コストを考慮した重み付き意図-ポリシー選択モデルと強化学習に基づく適応規則を用いる。</dd></div><div class="key"><dt>結果</dt><dd>エッジネットワークシミュレーションで意図認識精度97.8%、ポリシー変換精度97.1%、1000件の同時意図あたり平均編成レイテンシ34.5msを達成。従来型IBN比でレイテンシ59.2%削減、単一LLM意図解析比で67.9%削減、資源利用効率24%向上した。</dd></div><div><dt>示唆</dt><dd>LLMの推論能力と軽量なエッジ編成の組み合わせは、5G/6Gおよびエッジコンピューティングにおける自律的な意図駆動型ネットワーク管理の有望な実現手段である。</dd></div></dl></details>
+<p class="src"><a href="https://doi.org/10.58346/jowua.2026.i4.088" target="_blank" rel="noopener noreferrer">Dynamic Intent-Based Network Management through Large Language Model Assisted Edge Intelligence</a><br>R. Saravanan、S. Poongodi、Rahul Mishra ほか・Journal of Wireless Mobile Networks Ubiquitous Computing and Dependable Applications</p>
+</article>
+<article class="item" id="p3">
+<p class="meta"><span class="no">3 / 10</span><span>画像・動画</span></p>
+<h3>カメラ情報で空間を理解する</h3>
+<p class="concl">写真だけでも立体と位置を推論できた</p>
+
+<div class="flow3"><div><b>困りごと</b>従来の画像理解は立体推論が苦手だった</div><i></i><div><b>やったこと</b>カメラ情報をトークンとして共同学習</div><i></i><div class="key"><b>結果</b>7B未満で最高の空間推論スコア達成</div></div>
+<details class="more"><summary>くわしく読む</summary><p>GeoCompassはカメラ幾何を入力条件と予測対象の両方に用いるカメラ aware な幾何VLMで、RGBのみでもシーン再構成と空間推論を統一的に行い、7B未満モデルで最高のRE-VSI平均と最高のMindCubeスコアを達成した。</p><dl class="flow"><div><dt>背景</dt><dd>画像は3次元シーンの投影であり物体の見え方はシーン構造とカメラ設定に依存するが、従来のVLMは3次元空間関係の推論が苦手で、再構成と空間QAが分断されていた。</dd></div><div><dt>手法</dt><dd>専用のカメラエンコーダで内部・外部カメラパラメータをカメラトークンとして取り込み、共有注意機構で幾何・意味特徴と相互作用させるGeoCompassを提案した。学習済みクエリによりRGBのみの推論も可能とし、カメラ推定・深度・3次元構造を言語学習と共同で学習（幾何事前学習＋空間指示チューニングで幾何監督を保持）した。あわせてエッジデバイスで撮影した実世界の空間理解ベンチマークも構築した。</dd></div><div class="key"><dt>結果</dt><dd>公開ベンチマークはすべてRGB入力のみで評価され、幾何知覚と空間推論が改善した。7B未満の評価モデルの中で最高のRE-VSI平均と、比較手法の中で最高のMindCubeスコアを達成した。</dd></div><div><dt>示唆</dt><dd>カメラ幾何を共有コンテキストとして明示的に扱うことで、深度・点群・カメラ軌跡などの再構成結果を言語による空間回答に直接 grounding でき、モバイル端末など実環境での空間理解への応用が期待される。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13697v1" target="_blank" rel="noopener noreferrer">GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning</a><br>Yunshan Li、Runyi Yang、Qiaoyu Zhu ほか・arXiv</p>
+</article>
+<article class="item" id="p4">
+<p class="meta"><span class="no">4 / 10</span><span>評価</span></p>
+<h3>強さだけでは安全と言えない</h3>
+<p class="concl">頑健さは信頼性や危険度を示さない</p>
+
+<div class="flow3"><div><b>困りごと</b>保証の実証方法が示されていなかった</div><i></i><div><b>やったこと</b>攻撃手法を四つの証拠として分類した</div><i></i><div class="key"><b>結果</b>頑健さと信頼性の順位は一致しなかった</div></div>
+<details class="more"><summary>くわしく読む</summary><p>敵対的手法による証拠は故障の発見・特性化・推定・境界付けに分類でき、保証ケースで求められるリスク許容性と結び付けられる。広く報告されるロバストネスは信頼性を反映せず、単独ではリスクベース保証の十分な尺度にならない。</p><dl class="flow"><div><dt>背景</dt><dd>深層ニューラルネットワーク、大規模言語モデル等は医療・車両制御等で重大な影響を持って導入されるが、AIポリシーは保証の目的を示しても実証方法を示さず、技術的詳細が不足している。</dd></div><div><dt>手法</dt><dd>敵対的手法を擾乱に対する探索として統一的に定式化し、提供情報により「発見」「特性化」「推定」「境界付け」の4ファミリーに分類。信頼性とレジリエンスを組み合わせたリスクが許容可能であるという保証ケースの要求に各手法の出力を対応付けた。</dd></div><div class="key"><dt>結果</dt><dd>2つの競合モデルの事例では、ロバストネスによる順序と信頼性による順序が一致しないことを示した。敵対的手法の証拠の価値は物理資産検査におけるセンシング技術と同様、その手法の能力に制限される。</dd></div><div><dt>示唆</dt><dd>ロバストネスだけでは故障の確率や影響を定量化できないため不十分であり、説明可能性は構造を明らかにして敵対的テストが定量化すべき対象を補完する。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13586v1" target="_blank" rel="noopener noreferrer">Interpreting adversarial evidence in risk-based assurance of complex models</a><br>Domenic Di Francesco、Adam Sobey、Christopher Nathan・arXiv</p>
+</article>
+<article class="item" id="p5">
+<p class="meta"><span class="no">5 / 10</span><span>金融AI</span></p>
+<h3>株価予測での大規模言語モデルの使い方</h3>
+<p class="concl">単独予測より特徴生成と修正に有効だった</p>
+
+<div class="flow3"><div><b>困りごと</b>売買信号への変換方法が整理されていなかった</div><i></i><div><b>やったこと</b>六つの使い方と失敗要因を分類したレビュー</div><i></i><div class="key"><b>結果</b>失敗条件の明確化が次の課題となった</div></div>
+<details class="more"><summary>くわしく読む</summary><p>LLMは株式予測において単独の予測器ではなく、特徴生成器や事後補正器として最も有効である。真の課題は理想条件での有効性証明ではなく、実世界での失敗条件を明確化することにある。</p><dl class="flow"><div><dt>背景</dt><dd>LLMはテキスト生成に留まらず、株式予測ではテキストを実践的な売買シグナルへ変換するツールとして注目されている。</dd></div><div><dt>手法</dt><dd>既存文献を感情抽出、財務文書からの構造化抽出、テキスト埋め込み融合、価格系列のトークン化、マルチエージェント取引システム、LLMと深層学習・強化学習のハイブリッド設計の6領域に分類し、各々の失敗モードを整理したレビュー。</dd></div><div class="key"><dt>結果</dt><dd>(1)LLMは単独予測器より特徴生成器・事後補正器として適する、(2)埋め込みは判別性能が高いが解釈性に乏しい、(3)感情分析は適切に裏付けられれば有用、(4)マルチエージェントは有望だが未証明、(5)既存レビューは共通の弱点を軽視する傾向がある。感情スコアのプロンプト依存、文書抽出のハルシネーション、埋め込みの不透明性、トークン化価格の意味理解の欠如、エージェントの帰属困難、ハイブリッド表現の意味的不整合が失敗要因である。</dd></div><div><dt>示唆</dt><dd>今後の方向性は因果推論、適応的マルチモーダル融合、評価法の改革、解釈可能性、市場間適応の5つであり、実世界での失敗条件の定義が次の課題である。</dd></div></dl></details>
+<p class="src"><a href="https://doi.org/10.54254/2755-2721/2027.se39802" target="_blank" rel="noopener noreferrer">Large Language Models in Stock Price Prediction: Methods, Evaluation, and Outlook</a><br>Qizhi Tang・Applied and Computational Engineering</p>
+</article>
+<article class="item" id="p6">
+<p class="meta"><span class="no">6 / 10</span><span>評価</span></p>
+<h3>対話の成否を途中で予測する</h3>
+<p class="concl">理論に基づく採点は最終結果をよく予測した</p>
+<p class="num"><b>39.3%</b><span>予測誤差の削減率</span></p>
+<div class="flow3"><div><b>困りごと</b>採点が本当に成否と合うか不明だった</div><i></i><div><b>やったこと</b>各時点の採点で最終決定を予測した</div><i></i><div class="key"><b>結果</b>予測誤差を39.3%削減した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>理論に基づくルーブリックで採点するLLMジャッジのスコアは、交渉と寄付説得のいずれでも最終決定を汎用ルーブリックより大幅に予測でき、特に終盤に予測力が強く、行動の効果が早期と終盤で符号反転する現象も検出できた。</p><dl class="flow"><div><dt>背景</dt><dd>LLMジャッジは人間評価者との一致で検証されることが主流だが、それだけではスコアが実際の成否に対応するか、すなわち構成概念妥当性は示せない。</dd></div><div><dt>手法</dt><dd>記録済みログの各時点（返信単位・短い継続・軌跡単位）で理論 grounded なルーブリックによるLLMジャッジスコアを抽出し、軽量回帰で最終決定を予測できるか検証した。汎用NLG品質ルーブリック、表層テキスト特徴、明示的な合意・拒否、別ジャッジと比較し、理論が予測する符号反転とも照合した。対象は交渉（CraigslistBargains）と寄付説得（Persuasion for Good）である。</dd></div><div class="key"><dt>結果</dt><dd>交渉では最終四分位で予測エラーを39.3%削減し、汎用ルーブリックの4.3%や明示的な合意・拒否を超える予測力を維持した。寄付説得に転用しても27.0%削減したが、汎用ルーブリックはベースレートと同程度だった。予測力は冒頭では小さく終盤で強く、価値主張・説得行動は早期に成功を、終盤に失敗を予測し、通話全体の平均化ではこの効果が消える。低コストなジャッジも人間評価者と同程度に一致し、同等の予測力を示した。</dd></div><div><dt>示唆</dt><dd>記録済みアウトカムだけでLLMジャッジの妥当性を段階別に検証でき、人間ラベルなしにも共有困難なログに適用できる。開発者はどの行動をどのタイミングで評価すべきか行動レベルのフィードバックを得られる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13673v1" target="_blank" rel="noopener noreferrer">Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue</a><br>Laurentiu-Georgian Vasilescu、Ritvik Gupta、Pavlos Andreadis・arXiv</p>
+</article>
+<article class="item" id="p7">
+<p class="meta"><span class="no">7 / 10</span><span>画像・動画</span><span class="star">注目</span></p>
+<h3>プログラムで動画を精密に制御する</h3>
+<p class="concl">記述で配置や動きを統一的に制御できた</p>
+<p class="num"><b>+12点</b><span>物理評価の向上</span></p>
+<div class="flow3"><div><b>困りごと</b>文字指示では配置や時期を指定しにくい</div><i></i><div><b>やったこと</b>視覚プログラムを動画へ変換する学習</div><i></i><div class="key"><b>結果</b>物理評価で12点向上した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>Program2Videoは、DSLで書く視覚プログラムをコンパイルして制御動画化することで、配置・運動・タイミング・重なり順・カメラ移動を統一的に制御する動画生成を実現した。モーショングラフィックスのみで学習しても実写動画や動画編集に転移し、Physics-IQ Verifiedで基盤モデルWan 2.2を+12点向上させた。</p><dl class="flow"><div><dt>背景</dt><dd>テキスト・画像プロンプトではレイアウト・運動・タイミングが十分に指定されず、ポイント軌跡や3Dプロキシ等の高密度制御は複数物体が同時に動く場合に作成・予測可能な編集が難しい。</dd></div><div><dt>手法</dt><dd>独自DSLによるコンパクトな視覚プログラムをコンパイラで運動計算し、生成前にプレビュー・編集できる制御動画へラスタライズする。異種の制御を共通語彙に統合・組み合わせでき、テキストまたは対話UIで直接編集可能。学習は拡張したプロフェッショナルなモーショングラフィックス・テンプレートの決定論的実行から正確な形状・タイミング付きキーフレームを抽出し、事前学習済みVideo Diffusion TransformerをLoRAで微調整する。</dd></div><div class="key"><dt>結果</dt><dd>正確な時空間参照を持つ実写・モーショングラフィックス・ベンチマークで、複数ベースラインや一般的入力表現より幾何・時間的精度が優れ、ユーザー研究とVLM判定でも確認された。Physics-IQ VerifiedでWan 2.2を+12点向上させた。</dd></div><div><dt>示唆</dt><dd>プログラム形式の統一的で編集可能な制御表現により、人間クリエイターやLLMエージェントが動画生成を精密かつ予測可能に制御できる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13678v1" target="_blank" rel="noopener noreferrer">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</a><br>Niladri Shekhar Dutt、Hyeonho Jeong、Niloy J. Mitra ほか・arXiv</p>
+</article>
+<article class="item" id="p8">
+<p class="meta"><span class="no">8 / 10</span><span>画像・動画</span></p>
+<h3>複数画像を扱う力はまだ弱い</h3>
+<p class="concl">道具があっても連携できなければ精度が低い</p>
+<p class="num"><b>62.86%</b><span>最強モデルの精度</span></p>
+<div class="flow3"><div><b>困りごと</b>複数画像間の連携が評価されていなかった</div><i></i><div><b>やったこと</b>1349件の課題で四つの使い方を比較した</div><i></i><div class="key"><b>結果</b>最強モデルでも精度62.86%にとどまった</div></div>
+<details class="more"><summary>くわしく読む</summary><p>複数画像にわたる能動的な視覚操作（TWMI）を評価するベンチマークTWMI-Benchを提案し、現行MLLMの最強モデルでも精度62.86%に留まり、ツール利用だけでは不十分で適切な操作の選択と連携が不可欠であることを示した。</p><dl class="flow"><div><dt>背景</dt><dd>既存のThink-with-Images（TWI）評価は単一画像中心でツール数が少なく、評価も単一の参照軌跡に固定されており、複数画像間の協調的な視覚操作や画像間依存性は検証されていなかった。</dd></div><div><dt>手法</dt><dd>8能力カテゴリ・3難易度・強弱の画像間依存性で層別した1,349件の人間検証済みタスクを構築し、10種類のMLLMをDirect／Tool／Tool Search／Codeの4プロトコル（61の単一・複数画像ツール）で評価。最終精度に加え、軌跡意図・ステップ正確性・効率を柔軟に測るプロセス評価を導入した。</dd></div><div class="key"><dt>結果</dt><dd>最強モデルでも62.86%、TWI特化モデルは29%未満。ツール利用はGPT-5.4 Thinkingを+11.16ポイント改善したがThymeは-4.92ポイント低下し、大半のモデルは専門家軌跡の888回に対し100回未満しか複数画像ツールを使わず、軌跡の質は最終精度と強く相関した。</dd></div><div><dt>示唆</dt><dd>有効なTWMIにはツールへのアクセスだけでなく、画像をまたいで適切な視覚操作を選択・順序付け・連携するエージェント能力が本質的である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13699v1" target="_blank" rel="noopener noreferrer">TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images</a><br>Xiaoyu Liu、Yongdong Luo、Yuhao Chen ほか・arXiv</p>
+</article>
+<article class="item" id="p9">
+<p class="meta"><span class="no">9 / 10</span><span>画像・動画</span></p>
+<h3>共有状態で仮想空間の変化を保つ</h3>
+<p class="concl">他者の行動による変化を後の視点にも反映した</p>
+
+<div class="flow3"><div><b>困りごと</b>視界外の変化が後の画面で消えてしまう</div><i></i><div><b>やったこと</b>生成と共有状態をループで更新した</div><i></i><div class="key"><b>結果</b>後の視点との一貫性が向上した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>ビデオジェネレータと共有デジタルツインを連携させる「Twin-in-the-Loop」により、一人の参加者が生じさせた物体の変化を永続化し、他方の参加者の後の視点にも一貫して反映できることを示した。</p><dl class="flow"><div><dt>背景</dt><dd>共有仮想世界では、一人の行動による物体の変化が視界外でも持続し、後に見る全員に同じ状態として現れる必要がある。しかし現行のビデオ生成器は、視点や時間を超えた物体状態の維持が困難である。</dd></div><div><dt>手法</dt><dd>ビデオジェネレータがインタラクションを生成し、デジタルツインが物体姿勢を共有状態として保持するループを構築した。ツインのレンダリングと参加者の身体動作を条件に2人の一人称視点を同時生成し、幾何解釈器が物体ID・NOCSマップ・深度を予測して生成画素とツインの既知幾何を対応付け、複数視点を統合して物体姿勢を推定しツインを更新する。</dd></div><div class="key"><dt>結果</dt><dd>同期した二人称ビデオと物体状態の真値を持つ2人インタラクションデータで学習・評価し、生成ビデオからツインを更新することで、後の視点が他参加者による物体変化とより一貫することを確認した。実キャプチャから再構築した部屋でのデモも示した。</dd></div><div><dt>示唆</dt><dd>ビデオ生成と永続的な共有状態を組み合わせることで、参加者の相互作用を通じて進化するマルチエージェント仮想世界の構築が可能になる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13701v1" target="_blank" rel="noopener noreferrer">Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models</a><br>Byungjun Kim、Hyunsoo Cha、Shengze Wang ほか・arXiv</p>
+</article>
+<article class="item" id="p10">
+<p class="meta"><span class="no">10 / 10</span><span>画像・動画</span></p>
+<h3>遅延少なく服の試着を再現する</h3>
+<p class="concl">実時間で服の動きや操作を再現できた</p>
+
+<div class="flow3"><div><b>困りごと</b>操作を含む試着を遅延なく描くのが難しい</div><i></i><div><b>やったこと</b>関連課題と将来まで見た強化学習を併用</div><i></i><div class="key"><b>結果</b>公開と提案の両評価で最高性能だった</div></div>
+<details class="more"><summary>くわしく読む</summary><p>WearActは、ストリーミング型バーチャル試着で低遅延・高品質な服の描画に加え、ジャケットを開ける・フードを上げるといったインタラクションまで正確に再現するフレームワークであり、公開ベンチマークと提案ベンチマークの両方で最先端性能を達成した。</p><dl class="flow"><div><dt>背景</dt><dd>ストリーミング型バーチャル試着では、低遅延と高忠実度の服描画に加え、実際に人が服を試着する際のジャケットを開ける、フードを上げる等のユーザーと服のインタラクションをモデリングする必要がある。</dd></div><div><dt>手法</dt><dd>インタラクションを豊富に含むソース動画・服画像・ターゲット動画の三つ組みを効率的に構築するパイプライン、画像試着や汎用動画編集等の関連タスクを併用するマルチタスク学習、インタラクションイベント近辺で分岐したロールアウトを探索し現在のチャンクだけでなく将来の軌跡も考慮して報酬を計算するイベントガイド型ストリーミング強化学習を提案した。</dd></div><div class="key"><dt>結果</dt><dd>服の忠実度・長期一貫性・インタラクションの正確さを測る新ベンチマークWearAct-Benchを導入し、WearActが公開ベンチマークと自提案ベンチマークの両方で最先端性能を達成したことを示した。</dd></div><div><dt>示唆</dt><dd>インタラクションを考慮したデータ構築・マルチタスク学習・将来を見据えた強化学習により、実時間で実践的な試着体験に近いストリーミング試着が可能になる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.13700v1" target="_blank" rel="noopener noreferrer">WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On</a><br>Mengting Chen、Zuan Gao、Taihang Hu ほか・arXiv</p>
+</article>
+<footer class="foot"><p>出典は各論文のリンク。見出し・結論・図の文は自動生成です。</p><p>作成 2026-12-10 09:45</p></footer>
+</div>
+</body>
+</html>
