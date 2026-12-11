@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ja" data-job="ronbun">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>論文分析 2026-12-11</title>
+<style>
+:root{--paper:#fcfbf9;--surface:#ffffff;--ink:#211e19;--ink-2:#625b50;--rule:#e3ded3;--strong:#211e19;--good:#1f6b4a;--warn:#8a5208;--bad:#a3302a;--on:#ffffff;--accent:#2c4a8a;--accent-soft:#e9eef8;--line:var(--rule);--ok:var(--good);--body:var(--sans);}
+[data-job="ronbun"]{--accent:#2c4a8a;--accent-soft:#e9eef8}
+[data-job="keizai"]{--accent:#8f2f2a;--accent-soft:#f7eae8}
+[data-job="vendor"]{--accent:#1d6652;--accent-soft:#e6f2ee}
+[data-job="site"]{--accent:#8a5210;--accent-soft:#f6ecdd}
+[data-job="private"]{--accent:#5b3f7a;--accent-soft:#f0eaf6}
+@media (prefers-color-scheme:dark){:root{--paper:#181613;--surface:#211e1a;--ink:#efe9de;--ink-2:#b3ab9b;--rule:#3a352c;--strong:#efe9de;--good:#7fd0a4;--warn:#e9b565;--bad:#f09a92;--on:#181613;--accent:#9db6ee;--accent-soft:#232b3d;color-scheme:dark}[data-job="ronbun"]{--accent:#9db6ee;--accent-soft:#232b3d}[data-job="keizai"]{--accent:#eaa29b;--accent-soft:#3a2523}[data-job="vendor"]{--accent:#84cdb5;--accent-soft:#1d302a}[data-job="site"]{--accent:#e2b477;--accent-soft:#33291b}[data-job="private"]{--accent:#c9b0e6;--accent-soft:#2d2438}}
+
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;--head:var(--serif)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.page{max-width:720px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+b{font-weight:700}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:8px;border-bottom:3px double var(--strong)}
+.mast .job{font-family:var(--head);font-weight:700;font-size:17px;color:var(--accent)}
+.mast time{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-size:27px;line-height:1.5;margin:20px 0 6px}
+.deck{color:var(--ink-2);font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+h2 .count{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-left:10px;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2)}
+/* 選別の一覧（先に読むなら・全部の一覧） */
+.tri{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tri li{border-bottom:1px solid var(--rule)}
+.tri a{display:grid;grid-template-columns:1.7em 1fr auto;gap:2px 8px;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none}
+.tri .no{font-family:var(--head);font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.tri b{display:block;line-height:1.5}
+.tri .sub{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.tri .tag{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tri a:hover b,.tri a:focus-visible b{text-decoration:underline}
+.star{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* グラフ（SVG） */
+.charts{display:grid;gap:8px 32px}
+.charts h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.chart{display:block;width:100%;max-width:400px;height:auto}
+.chart text{font:13px var(--sans);fill:var(--ink)}
+.chart .n{font-weight:700}
+.chart .legend{font-size:12px;fill:var(--ink-2)}
+.chart rect{fill:var(--accent)}
+.chart rect.g{fill:var(--good)} .chart rect.l{fill:var(--bad)} .chart rect.m{fill:var(--ink-2)}
+.chart a:hover text,.chart a:focus-visible text{text-decoration:underline}
+@media (min-width:640px){.charts.two{grid-template-columns:1fr 1fr}}
+/* 1 件ぶん */
+.item{padding:26px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 2px;font-size:14px;color:var(--ink-2)}
+.item .meta .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.item h3{font-size:21px}
+.concl{margin:6px 0 12px}
+.num{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px}
+.num b{font-family:var(--head);font-size:34px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:0 28px}
+.src{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+.item .src{margin-top:0}
+/* 流れの図: 困りごと → やったこと → 結果 */
+.flow3{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:stretch;margin:0 0 6px}
+.flow3>div{border:1px solid var(--rule);padding:8px 8px 9px;font-size:13px;line-height:1.6;background:var(--surface)}
+.flow3 b{display:block;font-size:12px;color:var(--ink-2);margin-bottom:2px}
+.flow3 .key{border-color:var(--accent);background:var(--accent-soft)}
+.flow3 .key b{color:var(--accent)}
+.flow3 i,.omoteura i{align-self:center;justify-self:center;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink-2)}
+/* 経済の裏側: 表と裏、得をする側・困る側 */
+.kind{margin:44px 0 0;padding-top:12px;border-top:1px solid var(--strong);font-size:14px;font-weight:700;color:var(--accent)}
+.case h2{border:0;margin:4px 0 8px;padding:0;font-size:23px}
+.omoteura{display:grid;grid-template-columns:1fr 14px 1.15fr;align-items:stretch;margin:4px 0 16px}
+.omoteura>div{padding:10px 10px 11px;font-size:14px;line-height:1.65;border:1px solid var(--rule);background:var(--surface)}
+.omoteura b{display:block;font-size:12px;margin-bottom:2px}
+.omoteura .omote{color:var(--ink-2)}
+.omoteura .ura{border-color:var(--accent);background:var(--accent-soft)}
+.omoteura .ura b{color:var(--accent)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.sides section{border-top:3px solid var(--good);padding-top:8px;min-width:0}
+.sides section:only-child{grid-column:1/-1}
+.sides .lose{border-top-color:var(--bad)}
+.sides h3{font-family:var(--sans);font-size:14px;color:var(--good);margin:0 0 4px}
+.sides .lose h3{color:var(--bad)}
+.sides ul,.mixed ul{list-style:none;margin:0;padding:0}
+.sides li,.mixed li{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink-2)}
+.sides li b,.mixed li b{display:block;font-size:14px;color:var(--ink)}
+.mixed{border-top:3px solid var(--rule);padding-top:8px;margin:0 0 8px}
+.mixed h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.lesson{margin:14px 0 6px;padding-left:14px;border-left:3px solid var(--accent);font-family:var(--head);font-size:19px;line-height:1.6}
+/* 論文の流れ（くわしく読むの中） */
+.flow{margin:0;border-top:1px solid var(--rule)}
+.flow>div{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow dt{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.95}
+.flow dd{margin:0;font-size:15px;line-height:1.75}
+.flow .key{background:var(--accent-soft);margin:0 -10px;padding:10px;border-bottom-color:transparent}
+.flow .key dt{color:var(--accent)}
+/* たたんだ長文 */
+.more summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);cursor:pointer}
+.more[open] summary{color:var(--ink-2)}
+.more h4{font-family:var(--sans);font-size:14px;margin:14px 0 2px}
+.more p{font-size:15px;margin:0 0 10px}
+/* ベンダー週次: 早見表と詳細 */
+.points{margin:0;padding-left:1.3em}.points li{margin:8px 0}
+.caveat{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;line-height:1.6}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--strong)}
+.board tr.grp th{font-size:13px;color:var(--ink-2);padding-top:18px}
+.board td:last-child,.board th:last-child{padding-right:0}
+.board td{white-space:nowrap}
+.quiet{color:var(--ink-2)}
+.sev{white-space:nowrap;font-weight:700}
+.sev::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:currentColor}
+.sev.crit{color:var(--bad)} .sev.high{color:var(--warn)} .sev.med{color:var(--ink-2)}
+.cmp{min-width:600px}
+.vend{margin:22px 0 0;scroll-margin-top:12px}
+.vend h3{font-family:var(--sans);font-size:17px}
+.vend ul{margin:6px 0 0;padding-left:1.2em}.vend li{margin:6px 0;font-size:15px}
+/* サイト分析: 話題ごとの記事 */
+.source{scroll-margin-top:12px}
+.row{padding:12px 0 2px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:16px;line-height:1.55}
+.row h3 a{color:var(--ink)}
+.row .sub{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.row .tags{font-size:13px;color:var(--ink-2)}
+/* きょうのまとめ（目次） */
+.front h2 a{color:var(--accent);text-decoration:none}
+.front .say{font-family:var(--head);font-size:18px;line-height:1.6;margin:0 0 8px}
+.tops{margin:0;padding-left:1.3em}.tops li{margin:6px 0}
+.go{margin:8px 0 0;font-size:14px}
+.hist h3{font-size:17px;margin:22px 0 6px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+.idx a{font-weight:600;font-variant-numeric:tabular-nums}
+.idx .say{flex:1 1 100%;font-size:13px;color:var(--ink-2);line-height:1.6}
+.due{font-size:13px;color:var(--ink-2)}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 8px;white-space:nowrap}
+.c-ok{color:var(--good)} .c-wait{color:var(--warn)} .c-no{color:var(--ink-2)}
+/* 印・図・数字のタイル・区画 */
+.mast .only{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;margin-left:8px;white-space:nowrap}
+.fig{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font:12px var(--sans);fill:var(--ink-2)}
+.fig .v{font-weight:700;fill:var(--ink);font-size:13px}
+.fig .on{fill:var(--accent);stroke:var(--accent)}
+.fig .mid{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .off{fill:none;stroke:var(--rule);stroke-dasharray:4 3}
+.fig .onv{fill:var(--paper);font-weight:700;font-size:13px}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2}
+.fig .dot{fill:var(--accent)}
+.fig .axis{stroke:var(--rule);stroke-width:1}
+.fig .bar{fill:var(--accent)} .fig .bar.now{fill:var(--accent-soft);stroke:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:14px 0 6px}
+.tiles .num{margin:0}
+.tiles .num b{font-size:26px}
+table.plain td:last-child,table.plain th:last-child{text-align:right;white-space:nowrap}
+table.plain th,table.plain td:first-child{white-space:nowrap}
+table.wide{min-width:560px}
+table.wide td{white-space:nowrap}
+.front h2 .count{display:inline-block}
+table.kv th{white-space:nowrap;padding-right:16px}
+.todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{display:grid;grid-template-columns:1.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"□";color:var(--accent)}
+.private-zone{margin-top:56px;padding-top:8px;border-top:3px double var(--strong)}
+.private-zone>h2{border:0;margin:8px 0 0;padding:0}
+.private-zone>.deck{margin-bottom:8px}
+.private-zone .front:first-of-type h2{margin-top:24px}
+.bots{margin-top:44px;padding-top:12px;border-top:1px solid var(--strong)}
+.bots h3{margin-top:0}
+/* 末尾 */
+.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><span class="job">論文分析</span><time>2026年12月11日(金)</time></header>
+<h1>写真記憶と動画応答、3D再構成の効率化が進んだ</h1>
+<p class="deck">論文 7 本・先に読むなら 3 本</p>
+<h2>先に読むなら</h2>
+<ol class="tri">
+<li><a href="#p6"><span class="no">6</span><span><b>動画監視を待たず回答を先に用意する</b><span class="sub">通知タイミングまで学習し遅延を削る仕組みが実用的</span></span><span class="tag"></span></a></li>
+<li><a href="#p3"><span class="no">3</span><span><b>写真同士のつながりを覚える記憶術</b><span class="sub">質問なしで記憶を育て応答精度と節約を両立</span></span><span class="tag"></span></a></li>
+<li><a href="#p1"><span class="no">1</span><span><b>写真から部屋模型を自動で直す</b><span class="sub">ずれを目で見て直す再構成で精度と効率が向上</span></span><span class="tag"></span></a></li>
+</ol>
+<h2>分野ごとの本数</h2>
+<svg class="chart" viewBox="0 0 360 140" role="img" aria-label="分野ごとの本数。個人向けAI 2、言語モデル学習 2、3D再構成 1、自律研究評価 1、動画対話 1"><text x="0" y="18">個人向けAI</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">2</text><text x="0" y="46">言語モデル学習</text><rect x="126" y="35" width="190" height="14"/><text class="n" x="324" y="46">2</text><text x="0" y="74">3D再構成</text><rect x="126" y="63" width="95" height="14"/><text class="n" x="229" y="74">1</text><text x="0" y="102">自律研究評価</text><rect x="126" y="91" width="95" height="14"/><text class="n" x="229" y="102">1</text><text x="0" y="130">動画対話</text><rect x="126" y="119" width="95" height="14"/><text class="n" x="229" y="130">1</text></svg>
+<h2>7 本の一覧</h2>
+<ol class="tri">
+<li><a href="#p1"><span class="no">1</span><span><b>写真から部屋模型を自動で直す</b></span><span class="tag">3D再構成</span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>長期写真から答える探し方を学習</b></span><span class="tag">個人向けAI</span></a></li>
+<li><a href="#p3"><span class="no">3</span><span><b>写真同士のつながりを覚える記憶術</b></span><span class="tag">個人向けAI</span></a></li>
+<li><a href="#p4"><span class="no">4</span><span><b>失敗例を比べ学習を安定させる手法</b></span><span class="tag">言語モデル学習</span></a></li>
+<li><a href="#p5"><span class="no">5</span><span><b>自律研究は単独実行が効率的だった</b></span><span class="tag">自律研究評価</span></a></li>
+<li><a href="#p6"><span class="no">6</span><span><b>動画監視を待たず回答を先に用意する</b></span><span class="tag">動画対話</span></a></li>
+<li><a href="#p7"><span class="no">7</span><span><b>論文の判断を小課題化して研究力を育てる</b></span><span class="tag">言語モデル学習</span></a></li>
+</ol>
+<h2>1 本ずつ</h2>
+<article class="item" id="p1">
+<p class="meta"><span class="no">1 / 7</span><span>3D再構成</span><span class="star">注目</span></p>
+<h3>写真から部屋模型を自動で直す</h3>
+<p class="concl">3D検査と数値調整を組み合わせ再構成精度と効率が向上</p>
+<p class="num"><b>20%</b><span>形の誤差の低減率</span></p>
+<div class="flow3"><div><b>困りごと</b>誤り箇所が見えず試行錯誤が多かった</div><i></i><div><b>やったこと</b>優先順位付けと透かし重ねでずれを表示</div><i></i><div class="key"><b>結果</b>誤差20%減、測光誤差半減</div></div>
+<details class="more"><summary>くわしく読む</summary><p>AHa-3Dは、3Dビジョンの優先キュー・フレーム提案・X-Ray重畳・数値ソルバーをエージェント的なフィードバック／リファインメントループに組み込むことで、Real2Sim再構成の精度と効率を大幅に改善した。</p><dl class="flow"><div><dt>背景</dt><dd>GPT-6 Astra等のフロンティアコーディングエージェントはBlenderプログラムで部屋全体を生成し、写真・動画からのReal2Sim再構成が可能になったが、フィードバックで誤り箇所を特定できず、リファインメントで数値を試行錯誤してしまう問題があった。</dd></div><div><dt>手法</dt><dd>3Dベースの優先キューとフレーム提案で検査対象と視点を示し、深度差と物体の辺を重畳するX-Rayで数ピクセルのずれも可視化する。姿勢や光源強度は数値ソルバーでフィットし、エージェントが採否を判断する。</dd></div><div class="key"><dt>結果</dt><dd>HARMONY300で最良の先行手法のChamfer Distanceを20%低減し、測光損失を半減させた。2つのビデオベンチマークで全ベースラインを上回り、実世界のRGB動画から完全な部屋を構築した。</dd></div><div><dt>示唆</dt><dd>エージェントの判断と3Dビジョンの確立したツールを組み合わせることで、正確で効率的なReal2Sim再構成が可能になる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15487v1" target="_blank" rel="noopener noreferrer">AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim</a><br>Congrong Xu、Siyuan Bian、Jun Gao・arXiv</p>
+</article>
+<article class="item" id="p2">
+<p class="meta"><span class="no">2 / 7</span><span>個人向けAI</span></p>
+<h3>長期写真から答える探し方を学習</h3>
+<p class="concl">概要から本文へ進み必要時に画像で確認する学習方針</p>
+<p class="num"><b>167,286枚</b><span>対象写真の枚数</span></p>
+<div class="flow3"><div><b>困りごと</b>写真の蓄積が多く必要な証拠が探せなかった</div><i></i><div><b>やったこと</b>段階検索と証拠利用の学習を実施</div><i></i><div class="key"><b>結果</b>大規模な商用級モデルに匹敵した性能</div></div>
+<details class="more"><summary>くわしく読む</summary><p>個人の長期写真履歴へのQAで、要約・キャプション・原画像を段階的に検索し、テキスト記憶から視覚確認へ適切にエスカレーションするよう学習した camroll-agent が、Qwen3.8-27B を用いて Gemini 3.7 Flash、Claude Opus 5、GPT 5.6 Sol に匹敵する性能を示した。</p><dl class="flow"><div><dt>背景</dt><dd>個人AIエージェントは主にテキスト中心だが、ユーザーデータは写真・スクリーンショット・動画・スライドなどマルチモーダルに数年蓄積されており、長期履歴に基づく推論が必要である。</dd></div><div><dt>手法</dt><dd>213人・167,286枚の画像と、ユーザーニーズに基づき独立に検証された17,040組のQAペアからなるベンチマークを構築した。camroll-agent は要約、画像キャプション、原画像の階層を検索し、モダリティを意識したGRPOでテキスト／視覚証拠の利用と回答品質を結びつけ、質問グループを再重み付けして証拠取得方針を学習する。</dd></div><div class="key"><dt>結果</dt><dd>学習済み camroll-agent（Qwen3.8-27B）は、Gemini 3.7 Flash、Claude Opus 5、GPT 5.6 Sol などのプロプライエタリモデルに匹敵する性能を達成した。</dd></div><div><dt>示唆</dt><dd>長期にわたる視覚理解はコストが高ま cross するため、効果的な個人AIエージェントの鍵は、関連する証拠を見つけ、テキスト記憶から視覚検査へいつ移行するかを判断することである。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15482v1" target="_blank" rel="noopener noreferrer">Learning to Reason over Long-Horizon Personal Visual Data</a><br>Thao Nguyen、Viet Nguyen、Krishna Kumar Singh ほか・arXiv</p>
+</article>
+<article class="item" id="p3">
+<p class="meta"><span class="no">3 / 7</span><span>個人向けAI</span><span class="star">注目</span></p>
+<h3>写真同士のつながりを覚える記憶術</h3>
+<p class="concl">画像間の関連を付けた記憶で回答精度が上がり負担が減った</p>
+<p class="num"><b>12.3%</b><span>回答精度の向上率</span></p>
+<div class="flow3"><div><b>困りごと</b>単独の説明で個人の文脈が見落とされた</div><i></i><div><b>やったこと</b>写真履歴を探索し関連を説明に付加</div><i></i><div class="key"><b>結果</b>回答精度が上がり使用量が減った</div></div>
+<details class="more"><summary>くわしく読む</summary><p>長期の写真履歴を自律的に探索し、画像間の関連を結びつけてキャプションを文脈化する記憶執筆エージェント pix2mem-agent を提案した。下流の質問なしに強化学習で学習することで、視覚的忠実度を保ちながら下流 QA スコアを 12.3% 向上させ、トークン使用量も削減した。</p><dl class="flow"><div><dt>背景</dt><dd>標準的な画像キャプションは画像を単独で説明するため、個人的な文脈や画像間のつながりが見落とされる。</dd></div><div><dt>手法</dt><dd>pix2mem-agent は長期の写真履歴を自律探索し、画像と時間を超えた関連観察を接続してキャプションにパーソナライズ情報を付加するメモリを作成する。文脈の情報量と視覚的忠実度の二重報酬を用いた強化学習で、下流タスクの質問にアクセスせずに学習する。</dd></div><div class="key"><dt>結果</dt><dd>下流の質問応答スコアが 12.3% 改善し、タスクエージェントのトークン使用量も削減された。</dd></div><div><dt>示唆</dt><dd>パーソナル AI エージェントには「何を見るか」だけでなく「何を覚えるか」を学習することが重要である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15489v1" target="_blank" rel="noopener noreferrer">Learning to Write Contextualized Visual Memories for Personal AI Agents</a><br>Thao Nguyen、Viet Nguyen、Krishna Kumar Singh ほか・arXiv</p>
+</article>
+<article class="item" id="p4">
+<p class="meta"><span class="no">4 / 7</span><span>言語モデル学習</span></p>
+<h3>失敗例を比べ学習を安定させる手法</h3>
+<p class="concl">悪い推論への誘導を比べる対照だけでも有効な報酬が得られた</p>
+
+<div class="flow3"><div><b>困りごと</b>専用訓練した教師が拡張しにくかった</div><i></i><div><b>やったこと</b>強い教師を失敗方向へ誘導し比較</div><i></i><div class="key"><b>結果</b>誤った推論への誘導で学習が大きく改善</div></div>
+<details class="more"><summary>くわしく読む</summary><p>強い教師を自然言語で負に操向した弱い版と対比するContrastive Distillationにより、タスク専用のRL訓練なしで有効な報酬が得られることを示した。誤った・非厳密な推論への負の操向が学習を大きく改善し、その効果はSteering-Success Rateで予測できる。</p><dl class="flow"><div><dt>背景</dt><dd>Contrastive Distillationは2つの教師ポリシーのlog-probability差を報酬とする、On-Policy Distillationの代替手法として注目されている。先行研究はタスク特化型のRL教師とベースポリシーを対比するため、大規模教師や広範なタスクへの拡張性が限られていた。</dd></div><div><dt>手法</dt><dd>強い教師と、その教師自身を望ましくない振る舞いへ促す自然言語記述で負に操向した版を対比する。操向成功率（Steering-Success Rate）を定義し、理論的裏付けとアブレーションにより報酬の有効性を分析した。</dd></div><div class="key"><dt>結果</dt><dd>数学的推論タスクでは、誤った／非厳密な推論への負の操向が報酬の訓練効果を大幅に改善した一方、特権情報や行動記述による正の操向の改善は限定的だった。負の操向の成功率は正の操向より一貫して高く、その信頼性を高めるほど学習効果が向上した。</dd></div><div><dt>示唆</dt><dd>自然言語による操向は解釈可能でシンプルなContrastive Distillationの方法であり、Steering-Success Rateは有効な対比報酬を設計する有用な基準となる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15491v1" target="_blank" rel="noopener noreferrer">Let&#x27;s Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers</a><br>Yunjae Won、Hyeonbin Hwang、Minjoon Seo ほか・arXiv</p>
+</article>
+<article class="item" id="p5">
+<p class="meta"><span class="no">5 / 7</span><span>自律研究評価</span></p>
+<h3>自律研究は単独実行が効率的だった</h3>
+<p class="concl">継続学習は飽和し単一実行が計算効率でほぼ常に優れた</p>
+
+<div class="flow3"><div><b>困りごと</b>自律研究の性能評価の枠組みがなかった</div><i></i><div><b>やったこと</b>理論と実験で学習・多様性・並列化を測定</div><i></i><div class="key"><b>結果</b>並列化は速いが効率は単独が優れた</div></div>
+<details class="more"><summary>くわしく読む</summary><p>自律研究システム（MARS）の性能を継続学習・アイデア多様性・マルチエージェント高速化に分解して理論と実験で検証し、継続学習は飽和後に新規アイデア生成依存へ移行し、調整された単一エージェントがほぼ常に計算効率に優れることを示した。</p><dl class="flow"><div><dt>背景</dt><dd>エージェント／マルチエージェントがコード最適化タスクをヒルクライミングする自律研究システムの性能評価枠組みが不足していた。</dd></div><div><dt>手法</dt><dd>合成的な物理学風理論モデルと、フロンティアLLMが単純なハーネスループで実最適化タスクに取り組む実験を組み合わせ、継続学習・アイデア多様性・マルチエージェント高速化を測定した。タスクは完全逐次から完全並列可能まで調整した。</dd></div><div class="key"><dt>結果</dt><dd>継続学習は一定の時間・計算スケールまで単調増加した後飽和し、新規アイデア生成に駆動される極値的挙動へ移行した。多様性崩壊とアイデアのファミリー分類を測る指標を定義し、計算効率と高速化はエージェント数に対してべき乗則を示した。</dd></div><div><dt>示唆</dt><dd>合成モデルでは調整された単一エージェントがマルチエージェントチームよりほぼ常に計算効率が高く、並列化による高速化のコストは通信パターン・エージェント戦略・タスクに依存するため、マルチエージェント化は効率ではなく時間とのトレードオフとして設計すべきである。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15488v1" target="_blank" rel="noopener noreferrer">On the science of autonomous research and discovery I</a><br>Tianze Jiang、Dayal Singh Kalra、Dhruva Karkada ほか・arXiv</p>
+</article>
+<article class="item" id="p6">
+<p class="meta"><span class="no">6 / 7</span><span>動画対話</span><span class="star">注目</span></p>
+<h3>動画監視を待たず回答を先に用意する</h3>
+<p class="concl">回答準備と通知時期を分けて学習し遅延と正確さを両立した</p>
+<p class="num"><b>38.96%</b><span>要求充足率の達成値</span></p>
+<div class="flow3"><div><b>困りごと</b>検知後に生成するため応答が遅れた</div><i></i><div><b>やったこと</b>生成を前倒しし通知時期を学習</div><i></i><div class="key"><b>結果</b>要求充足率が大きく向上した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>StreamJITは、トリガー前に候補回答を生成し通知タイミングを学習する二重アーキテクチャにより、能動的動画対話の低遅延応答と正確な通知を両立させた。新ベンチマークJIT-Respondで要求充足率38.96%を達成し、基盤モデル（15.58%）を大きく上回った。</p><dl class="flow"><div><dt>背景</dt><dd>能動的ストリーミング動画対話では、監視を継続しながら対象イベント発生時に即応する必要があるが、既存手法はイベント検知後に回答生成を行うため遅延が大きく、イベントを捉えただけでは通知タイミングや頻度が要求を満たすか不明である。</dd></div><div><dt>手法</dt><dd>StreamJITは回答準備と通知配信を分離するduplex architectureを採用し、共有視覚特徴上で知覚と候補回答生成を並行実行することで、回答計算の一部をトリガー前に前倒しつつ継続観測を維持する。temporal notification moduleは、各イベントの有効な通知時刻を代替案として扱い、カバレッジ・応答タイミング・通知数にrequest-level sequence supervisionで制約を課して配信時期を学習する。</dd></div><div class="key"><dt>結果</dt><dd>単発・繰り返し・イベントなしの監視シナリオを評価するJIT-Respondとrequest fulfillment rate（RFR）を新設し、StreamJITはRFR 38.96%を達成、Qwen3-VL-4B-Instruct基盤モデルの15.58%を上回った。</dd></div><div><dt>示唆</dt><dd>回答生成と通知配信の分離というduplex architectureが、ストリーミング動画モデルにおける低遅延かつ正確な能動通知に有効であり、今後のbounded-memory streaming systemsの基盤となる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15490v1" target="_blank" rel="noopener noreferrer">StreamJIT: Duplex inference for Timely Proactive Video Interaction</a><br>Xuyi Yang、Xiaohan Wang、Wenhao Zhang ほか・arXiv</p>
+</article>
+<article class="item" id="p7">
+<p class="meta"><span class="no">7 / 7</span><span>言語モデル学習</span></p>
+<h3>論文の判断を小課題化して研究力を育てる</h3>
+<p class="concl">論文を判断課題に分解して学習すると未学習課題にも転移した</p>
+
+<div class="flow3"><div><b>困りごと</b>研究判断への直接の評価が難しく高コスト</div><i></i><div><b>やったこと</b>論文を連鎖的な短時間課題に分解して学習</div><i></i><div class="key"><b>結果</b>研究成果が改善し探索の幅が広がった</div></div>
+<details class="more"><summary>くわしく読む</summary><p>論文を個別のリサーチ判断に分解し、短時間課題として学習させるPESTOにより、LLMの研究指導能力が向上し、未学習論文への汎化と実証研究への転移が確認された。</p><dl class="flow"><div><dt>背景</dt><dd>開放型リサーチでは、アイデア提案・手法開発・実験設計といった個別判断へのフィードバックの帰属が難しく、直接的な報酬設計は過剰に規定され、高品質なフィードバックの獲得も高コストである。</dd></div><div><dt>手法</dt><dd>PESTO（Paper-Extracted Surrogate Task Optimization）は、論文を文献のギャップ特定、手法提案、実験設計、結果解釈などの連鎖的判断に分解し、基準別ルーブリック報酬を持つ短期課題化する。これをICML、ICLR、NeurIPS、arXivのAI/ML論文に適用し、27BモデルをSFTと強化学習で訓練した。</dd></div><div class="key"><dt>結果</dt><dd>保持課題での性能が向上し、アイデアの実装・評価を要する開放型課題へ転移して下流の研究成果を改善した。質的にも探索の幅が広がり、訓練対象外のICML 2026 oral論文の再現ベースラインを上回る拡張を開発した事例が示された。</dd></div><div><dt>示唆</dt><dd>公表論文に含まれる多様な研究判断を代理課題として学習することで、コストとノイズの大きい直接フィードバックに頼らず、研究を先導する能力を育成できる可能性を示す。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.15445v1" target="_blank" rel="noopener noreferrer">Training LLMs to Guide Research by Studying AI Research Papers</a><br>Yuxiao Qu、David Acuna、Jan Kautz ほか・arXiv</p>
+</article>
+<footer class="foot"><p>出典は各論文のリンク。見出し・結論・図の文は自動生成です。</p><p>作成 2026-12-11 09:45</p></footer>
+</div>
+</body>
+</html>
