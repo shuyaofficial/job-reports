@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja" data-job="site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>サイト分析 2026-12-15</title>
+<style>
+:root{--paper:#fcfbf9;--surface:#ffffff;--ink:#211e19;--ink-2:#625b50;--rule:#e3ded3;--strong:#211e19;--good:#1f6b4a;--warn:#8a5208;--bad:#a3302a;--on:#ffffff;--accent:#2c4a8a;--accent-soft:#e9eef8;--line:var(--rule);--ok:var(--good);--body:var(--sans);}
+[data-job="ronbun"]{--accent:#2c4a8a;--accent-soft:#e9eef8}
+[data-job="keizai"]{--accent:#8f2f2a;--accent-soft:#f7eae8}
+[data-job="vendor"]{--accent:#1d6652;--accent-soft:#e6f2ee}
+[data-job="site"]{--accent:#8a5210;--accent-soft:#f6ecdd}
+[data-job="private"]{--accent:#5b3f7a;--accent-soft:#f0eaf6}
+@media (prefers-color-scheme:dark){:root{--paper:#181613;--surface:#211e1a;--ink:#efe9de;--ink-2:#b3ab9b;--rule:#3a352c;--strong:#efe9de;--good:#7fd0a4;--warn:#e9b565;--bad:#f09a92;--on:#181613;--accent:#9db6ee;--accent-soft:#232b3d;color-scheme:dark}[data-job="ronbun"]{--accent:#9db6ee;--accent-soft:#232b3d}[data-job="keizai"]{--accent:#eaa29b;--accent-soft:#3a2523}[data-job="vendor"]{--accent:#84cdb5;--accent-soft:#1d302a}[data-job="site"]{--accent:#e2b477;--accent-soft:#33291b}[data-job="private"]{--accent:#c9b0e6;--accent-soft:#2d2438}}
+
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;--head:var(--serif)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.page{max-width:720px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+b{font-weight:700}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:8px;border-bottom:3px double var(--strong)}
+.mast .job{font-family:var(--head);font-weight:700;font-size:17px;color:var(--accent)}
+.mast time{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-size:27px;line-height:1.5;margin:20px 0 6px}
+.deck{color:var(--ink-2);font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+h2 .count{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-left:10px;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2)}
+/* 選別の一覧（先に読むなら・全部の一覧） */
+.tri{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tri li{border-bottom:1px solid var(--rule)}
+.tri a{display:grid;grid-template-columns:1.7em 1fr auto;gap:2px 8px;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none}
+.tri .no{font-family:var(--head);font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.tri b{display:block;line-height:1.5}
+.tri .sub{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.tri .tag{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tri a:hover b,.tri a:focus-visible b{text-decoration:underline}
+.star{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* グラフ（SVG） */
+.charts{display:grid;gap:8px 32px}
+.charts h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.chart{display:block;width:100%;max-width:400px;height:auto}
+.chart text{font:13px var(--sans);fill:var(--ink)}
+.chart .n{font-weight:700}
+.chart .legend{font-size:12px;fill:var(--ink-2)}
+.chart rect{fill:var(--accent)}
+.chart rect.g{fill:var(--good)} .chart rect.l{fill:var(--bad)} .chart rect.m{fill:var(--ink-2)}
+.chart a:hover text,.chart a:focus-visible text{text-decoration:underline}
+@media (min-width:640px){.charts.two{grid-template-columns:1fr 1fr}}
+/* 1 件ぶん */
+.item{padding:26px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 2px;font-size:14px;color:var(--ink-2)}
+.item .meta .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.item h3{font-size:21px}
+.concl{margin:6px 0 12px}
+.num{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px}
+.num b{font-family:var(--head);font-size:34px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:0 28px}
+.src{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+.item .src{margin-top:0}
+/* 流れの図: 困りごと → やったこと → 結果 */
+.flow3{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:stretch;margin:0 0 6px}
+.flow3>div{border:1px solid var(--rule);padding:8px 8px 9px;font-size:13px;line-height:1.6;background:var(--surface)}
+.flow3 b{display:block;font-size:12px;color:var(--ink-2);margin-bottom:2px}
+.flow3 .key{border-color:var(--accent);background:var(--accent-soft)}
+.flow3 .key b{color:var(--accent)}
+.flow3 i,.omoteura i{align-self:center;justify-self:center;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink-2)}
+/* 経済の裏側: 表と裏、得をする側・困る側 */
+.kind{margin:44px 0 0;padding-top:12px;border-top:1px solid var(--strong);font-size:14px;font-weight:700;color:var(--accent)}
+.case h2{border:0;margin:4px 0 8px;padding:0;font-size:23px}
+.omoteura{display:grid;grid-template-columns:1fr 14px 1.15fr;align-items:stretch;margin:4px 0 16px}
+.omoteura>div{padding:10px 10px 11px;font-size:14px;line-height:1.65;border:1px solid var(--rule);background:var(--surface)}
+.omoteura b{display:block;font-size:12px;margin-bottom:2px}
+.omoteura .omote{color:var(--ink-2)}
+.omoteura .ura{border-color:var(--accent);background:var(--accent-soft)}
+.omoteura .ura b{color:var(--accent)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.sides section{border-top:3px solid var(--good);padding-top:8px;min-width:0}
+.sides section:only-child{grid-column:1/-1}
+.sides .lose{border-top-color:var(--bad)}
+.sides h3{font-family:var(--sans);font-size:14px;color:var(--good);margin:0 0 4px}
+.sides .lose h3{color:var(--bad)}
+.sides ul,.mixed ul{list-style:none;margin:0;padding:0}
+.sides li,.mixed li{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink-2)}
+.sides li b,.mixed li b{display:block;font-size:14px;color:var(--ink)}
+.mixed{border-top:3px solid var(--rule);padding-top:8px;margin:0 0 8px}
+.mixed h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.lesson{margin:14px 0 6px;padding-left:14px;border-left:3px solid var(--accent);font-family:var(--head);font-size:19px;line-height:1.6}
+/* 論文の流れ（くわしく読むの中） */
+.flow{margin:0;border-top:1px solid var(--rule)}
+.flow>div{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow dt{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.95}
+.flow dd{margin:0;font-size:15px;line-height:1.75}
+.flow .key{background:var(--accent-soft);margin:0 -10px;padding:10px;border-bottom-color:transparent}
+.flow .key dt{color:var(--accent)}
+/* たたんだ長文 */
+.more summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);cursor:pointer}
+.more[open] summary{color:var(--ink-2)}
+.more h4{font-family:var(--sans);font-size:14px;margin:14px 0 2px}
+.more p{font-size:15px;margin:0 0 10px}
+/* ベンダー週次: 早見表と詳細 */
+.points{margin:0;padding-left:1.3em}.points li{margin:8px 0}
+.caveat{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;line-height:1.6}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--strong)}
+.board tr.grp th{font-size:13px;color:var(--ink-2);padding-top:18px}
+.board td:last-child,.board th:last-child{padding-right:0}
+.board td{white-space:nowrap}
+.quiet{color:var(--ink-2)}
+.sev{white-space:nowrap;font-weight:700}
+.sev::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:currentColor}
+.sev.crit{color:var(--bad)} .sev.high{color:var(--warn)} .sev.med{color:var(--ink-2)}
+.cmp{min-width:600px}
+.vend{margin:22px 0 0;scroll-margin-top:12px}
+.vend h3{font-family:var(--sans);font-size:17px}
+.vend ul{margin:6px 0 0;padding-left:1.2em}.vend li{margin:6px 0;font-size:15px}
+/* サイト分析: 話題ごとの記事 */
+.source{scroll-margin-top:12px}
+.row{padding:12px 0 2px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:16px;line-height:1.55}
+.row h3 a{color:var(--ink)}
+.row .sub{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.row .tags{font-size:13px;color:var(--ink-2)}
+/* きょうのまとめ（目次） */
+.front h2 a{color:var(--accent);text-decoration:none}
+.front .say{font-family:var(--head);font-size:18px;line-height:1.6;margin:0 0 8px}
+.tops{margin:0;padding-left:1.3em}.tops li{margin:6px 0}
+.go{margin:8px 0 0;font-size:14px}
+.hist h3{font-size:17px;margin:22px 0 6px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+.idx a{font-weight:600;font-variant-numeric:tabular-nums}
+.idx .say{flex:1 1 100%;font-size:13px;color:var(--ink-2);line-height:1.6}
+.due{font-size:13px;color:var(--ink-2)}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 8px;white-space:nowrap}
+.c-ok{color:var(--good)} .c-wait{color:var(--warn)} .c-no{color:var(--ink-2)}
+/* 印・図・数字のタイル・区画 */
+.mast .only{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;margin-left:8px;white-space:nowrap}
+.fig{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font:12px var(--sans);fill:var(--ink-2)}
+.fig .v{font-weight:700;fill:var(--ink);font-size:13px}
+.fig .on{fill:var(--accent);stroke:var(--accent)}
+.fig .mid{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .off{fill:none;stroke:var(--rule);stroke-dasharray:4 3}
+.fig .onv{fill:var(--paper);font-weight:700;font-size:13px}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2}
+.fig .dot{fill:var(--accent)}
+.fig .axis{stroke:var(--rule);stroke-width:1}
+.fig .bar{fill:var(--accent)} .fig .bar.now{fill:var(--accent-soft);stroke:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:14px 0 6px}
+.tiles .num{margin:0}
+.tiles .num b{font-size:26px}
+table.plain td:last-child,table.plain th:last-child{text-align:right;white-space:nowrap}
+table.plain th,table.plain td:first-child{white-space:nowrap}
+table.wide{min-width:560px}
+table.wide td{white-space:nowrap}
+.front h2 .count{display:inline-block}
+table.kv th{white-space:nowrap;padding-right:16px}
+.todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{display:grid;grid-template-columns:1.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"□";color:var(--accent)}
+.private-zone{margin-top:56px;padding-top:8px;border-top:3px double var(--strong)}
+.private-zone>h2{border:0;margin:8px 0 0;padding:0}
+.private-zone>.deck{margin-bottom:8px}
+.private-zone .front:first-of-type h2{margin-top:24px}
+.bots{margin-top:44px;padding-top:12px;border-top:1px solid var(--strong)}
+.bots h3{margin-top:0}
+/* 末尾 */
+.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><span class="job">サイト分析</span><time>2026年12月15日(火)</time></header>
+<h1>AIの活用と安全対策、開発の工夫が並ぶ</h1>
+<p class="deck">記事 11 本・4 サイト・先に読むなら 3 本</p>
+<h2>先に読むなら</h2>
+<ol class="tri">
+<li><a href="#a1"><span class="no">1</span><span><b>社内AIの利用を成果の数字で確かめる運用</b><span class="sub">利用量でなく成果で見る基準が実務に効く（Qiita）</span></span><span class="tag"></span></a></li>
+<li><a href="#a4"><span class="no">2</span><span><b>ツール出力に埋めた指示から守る防御策</b><span class="sub">ツール出力の乗っ取りを防ぐ考え方が具体（Qiita）</span></span><span class="tag"></span></a></li>
+<li><a href="#a8"><span class="no">3</span><span><b>AIの権限逸脱を統制する考え方</b><span class="sub">権限逸脱を経営リスクとして統制する視点（ITmedia AI+）</span></span><span class="tag"></span></a></li>
+</ol>
+<h2>きょうの内訳</h2>
+<div class="charts two"><div><h3>話題ごと（押すとその話題へ）</h3><svg class="chart" viewBox="0 0 360 112" role="img" aria-label="話題ごとの本数。開発支援 5、AI運用 4、顧客対応 1、雇用影響 1"><a href="#t1"><text x="0" y="18">開発支援</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">5</text></a><a href="#t2"><text x="0" y="46">AI運用</text><rect x="126" y="35" width="152" height="14"/><text class="n" x="286" y="46">4</text></a><a href="#t3"><text x="0" y="74">顧客対応</text><rect x="126" y="63" width="38" height="14"/><text class="n" x="172" y="74">1</text></a><a href="#t4"><text x="0" y="102">雇用影響</text><rect x="126" y="91" width="38" height="14"/><text class="n" x="172" y="102">1</text></a></svg></div><div><h3>サイトごと</h3><svg class="chart" viewBox="0 0 360 112" role="img" aria-label="サイトごとの本数。Qiita 4、DevelopersIO 3、ITmedia AI+ 3、はてブIT 1"><text x="0" y="18">Qiita</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">4</text><text x="0" y="46">DevelopersIO</text><rect x="126" y="35" width="142" height="14"/><text class="n" x="276" y="46">3</text><text x="0" y="74">ITmedia AI+</text><rect x="126" y="63" width="142" height="14"/><text class="n" x="276" y="74">3</text><text x="0" y="102">はてブIT</text><rect x="126" y="91" width="48" height="14"/><text class="n" x="182" y="102">1</text></svg></div></div>
+<section id="t1" class="source"><h2>開発支援<span class="count">5 本</span></h2>
+<article class="row" id="a2"><h3><a href="https://qiita.com/amiyamamoto/items/f257436fdf968254f1b5" target="_blank" rel="noopener noreferrer">設計書を審査員目線で確認する道具の作り方</a></h3>
+<p class="sub">Qiita・ETロボコンの設計書レビューツールをつくってみた【前編】</p>
+<details class="more"><summary>くわしく読む</summary><p>ETロボコンでは走行と同等に設計書（モデル）の審査が重要だが、公開資料の量が膨大で規約も毎年変わるため、人手での確認では時間不足と見落とし、同じ審査指摘の繰り返しが課題だった。本記事ではAWS上のRAGで過去モデル・審査コメント・規約を検索し、設計書を審査員視点でレビューして想定コメントを出力するツールを紹介し、規約への質問応答機能も備える。限られた開発期間でも資料分析と改善に集中できるため、若手育成や設計レビュー自動化の実践例として応用できる。</p><p class="tags">#rag #AWS #bedrock #Kiro #ETロボコン</p></details></article>
+<article class="row" id="a3"><h3><a href="https://qiita.com/nebourocket/items/b22b096bce74ec4ef259" target="_blank" rel="noopener noreferrer">コードで動画を作る道具を試した記録</a></h3>
+<p class="sub">Qiita・HTMLを書いたら動画になる。HeyGenのオープンソース「HyperFrames」を触ってみました</p>
+<details class="more"><summary>くわしく読む</summary><p>HeyGenのオープンソースフレームワーク「HyperFrames」は、HTML/CSS/JavaScriptとシーク可能なアニメーション（GSAP等）を決定論的にMP4へレンダリングするツールで、同じ入力から再現性のある動画を生成できる。生成AI動画の出力の揺れや、タイムライン編集ソフトでの細かな配置・タイミング調整の手間の課題に対し、Webページ作成の感覚で画面をコード設計でき、Studio／アプリ／コーディングエージェント／CLIの4経路でAIエージェントが扱う前提で設計されている点が特徴である。実務ではタイトル画面や短編プロモーション、SNS告知動画など定型的なモーショングラフィックスの自動生成への応用が考えられる。筆者のCLI検証ではプロジェクト生成とlintまでは成功したが、renderは実行環境の問題で完了せず、実運用には環境整備が前提となる。</p><p class="tags">#aiエージェント #生成ai #HTML #JavaScript #動画制作 #AI #OSS</p></details></article>
+<article class="row" id="a7"><h3><a href="https://dev.classmethod.jp/articles/google-cloud-infrastructure-manager-import-statefile/" target="_blank" rel="noopener noreferrer">既存設定をクラウド管理へ移す手順</a></h3>
+<p class="sub">DevelopersIO・ローカルで作ったTerraformのstateを、Google CloudのInfrastructure Managerに取り込んでみた</p>
+<details class="more"><summary>くわしく読む</summary><p>ローカルでterraform applyし、Cloud Storageにstateを置いた既存リソースをGoogle Cloud Infrastructure Managerに取り込んで管理下に移す手順を確認した記事。取り込み後にロックを解除することで変更が反映される挙動や、applyを繰り返して差分がなくなるまでstateを整合させる必要性を検証している。手元のTerraformからマネージドなInfrastructure Managerへ移行する際の実務的な手順として参考になる。</p><p class="tags">#rag</p></details></article>
+<article class="row" id="a9"><h3><a href="https://monoist.itmedia.co.jp/mn/articles/2612/14/news054.html" target="_blank" rel="noopener noreferrer">性能を確かめながら設計を直すAI</a></h3>
+<p class="sub">ITmedia AI+・AIが性能を確かめながらCADを修正</p>
+<details class="more"><summary>くわしく読む</summary><p>FAIの「Φ-DesignAgent」は、既存CADデータと要件書を基にAIが設計変更とシミュレーションを繰り返し、性能を確認しながら要件を満たす複数の設計案を生成する構造設計向けエージェントである。製法ごとの制約を考慮した編集可能なCADデータに加え、シミュレーション結果と考察をまとめたレポートも出力できるため、設計者の試行錯誤や検証作業の自動化・効率化に活用できる。</p><p class="tags">#aiエージェント</p></details></article>
+<article class="row" id="a11"><h3><a href="https://zenn.dev/kra8/articles/777dd3cd435e89" target="_blank" rel="noopener noreferrer">複数のAIをまとめて使う道具の便利な使い方</a></h3>
+<p class="sub">はてブIT・Orca使ってないやつおるか？</p>
+<details class="more"><summary>くわしく読む</summary><p>OrcaはClaude CodeやCodex、Grokなど複数のAIエージェントを一元管理できるオープンソースのADE（Agent Development Environment）である。一般的な機能紹介に終始せず、筆者が実際に便利と感じた使い方を中心に解説しており、複数エージェントの並行運用における管理負荷を下げる実務応用が期待できる。</p><p class="tags">#ai-agent #テクノロジー #AI #あとで読む #開発 #tool #programming</p></details></article></section>
+<section id="t2" class="source"><h2>AI運用<span class="count">4 本</span></h2>
+<article class="row" id="a1"><h3><a href="https://qiita.com/SY_Partners_JSC/items/a2ff5ac53cfc5d2416c2" target="_blank" rel="noopener noreferrer">社内AIの利用を成果の数字で確かめる運用</a> <span class="star">注目</span></h3>
+<p class="sub">Qiita・日常業務に根づいたAIを、次は成果で確かめる——SYAgentの運用から見えてきたこと</p>
+<details class="more"><summary>くわしく読む</summary><p>社内AI基盤SYAgentはMCP経由でCopilotやClaude Code等から権限範囲内でタスク確認・更新を可能にし、登録約190名中1営業日平均約100名が利用、約12万回のタスク更新を記録するなどプロジェクト管理に定着している。ただし利用量は生産性・品質・リードタイム・コスト改善の証明にはならず、同社は「成果の数字」で変化を確認できない限りAXマップを「取り組み中（オレンジ）」に留める厳格な運用基準を設けた。実務ではAI導入の評価を利用KPIと成果KPIに分離し、後者で検証してから定着とみなす姿勢が示されている。</p><p class="tags">#aiエージェント #ax #AIエージェント #生成AI #DX推進 #SYPartners</p></details></article>
+<article class="row" id="a4"><h3><a href="https://qiita.com/nebourocket/items/aab1d4e783cf665c01d2" target="_blank" rel="noopener noreferrer">ツール出力に埋めた指示から守る防御策</a> <span class="star">注目</span></h3>
+<p class="sub">Qiita・ツール出力を信じすぎないために——TOASTが示す「要件コンパイル＋信頼伝播」というプロンプトインジェクション防御</p>
+<details class="more"><summary>くわしく読む</summary><p>ツール出力に埋め込まれた指示でエージェントが乗っ取られる間接プロンプトインジェクションに対し、TOASTはツール結果を見る前にユーザー要件をコンパイルして固定し、信頼できる情報源からだけ要件を精緻化する「信頼伝播」によってデータと指示を分離する防御を提案している。ツール出力を単純に遮断すると実用性が失われるため、送信や書き込みなどの状態変更を抑えつつタスク継続性との両立を図る点が特徴で、命令の出所を追跡するという実務的な原則を示す。ただし査読前プレプリントであり、効果は条件依存のため導入時は自組織のタスクで検証すべきである。</p><p class="tags">#llm #LLM #Security #プロンプトインジェクション #AIエージェント #論文紹介</p></details></article>
+<article class="row" id="a5"><h3><a href="https://dev.classmethod.jp/articles/reinvent2026-opn304-r-agent-observability-langfuse/" target="_blank" rel="noopener noreferrer">AIの途中経過を見て不具合を探す方法</a></h3>
+<p class="sub">DevelopersIO・[レポート]AI エージェントの出力をうのみにせずトレースで確かめるワークショップに参加しました Observability for AI agents: Strands, OpenTelemetry, and Langfuse (OPN304-R)</p>
+<details class="more"><summary>くわしく読む</summary><p>AWS re:Invent 2026のワークショップでは、StrandsベースのAIエージェントにOpenTelemetryでトレースを仕込み、Langfuseでスパンや出力を可観測化する方法が扱われました。エージェントの不具合は最終出力だけでは原因特定が難しいため、各ステップの実行結果をトレースで可視化し、Langfuseの採点機能で出力品質を定量的に評価・改善していく実務手法を学びました。</p><p class="tags">#ai-agent #observability #aiエージェント #可観測性</p></details></article>
+<article class="row" id="a8"><h3><a href="https://www.itmedia.co.jp/enterprise/articles/2612/14/news058.html" target="_blank" rel="noopener noreferrer">AIの権限逸脱を統制する考え方</a> <span class="star">注目</span></h3>
+<p class="sub">ITmedia AI+・アクセンチュアが「新たな経営リスク」と呼ぶ、AIエージェントの権限逸脱　どう統制する？</p>
+<details class="more"><summary>くわしく読む</summary><p>マルチベンダーでAIエージェントを活用すると、権限逸脱や情報漏えい、予算超過といった「新たな経営リスク」が生じ、組織的なガバナンスが不可欠となる。アクセンチュアの保科学世氏は、エージェントごとの権限設計や利用監視、コスト統制によりリスクを抑える必要性を指摘している。本記事は、AIエージェントを安全かつ実務に展開するための統制のあり方を解説する。</p><p class="tags">#aiエージェント</p></details></article></section>
+<section id="t3" class="source"><h2>顧客対応<span class="count">1 本</span></h2>
+<article class="row" id="a6"><h3><a href="https://dev.classmethod.jp/articles/amazon-connect-synthetic-customer-test-2/" target="_blank" rel="noopener noreferrer">合成顧客で案内役AIを事前に試す検証</a></h3>
+<p class="sub">DevelopersIO・【Amazon Connect】Synthetic customer で Agentic CX designer のアプリケーションをテストしてみた [2/2]</p>
+<details class="more"><summary>くわしく読む</summary><p>Amazon ConnectのSynthetic customerを用いてAgentic CX designerのアプリケーションをテストした結果、自然言語表現の揺れにより意図を誤って振り分ける問題が発見された。これに対し、生成AIを活用したSplitノードで意図判定を柔軟に行うことで誤振り分けを解消した実践的なトラブルシューティング事例である。実環境を模した合成顧客による事前検証と生成AIによるルーティングの組み合わせは、Agentic CX導入時の品質担保に有効なアプローチとなる。</p><p class="tags">#生成ai</p></details></article></section>
+<section id="t4" class="source"><h2>雇用影響<span class="count">1 本</span></h2>
+<article class="row" id="a10"><h3><a href="https://www.itmedia.co.jp/news/article/2612/14/2000003950/" target="_blank" rel="noopener noreferrer">生成AIで賃金が下がった職種の分析</a></h3>
+<p class="sub">ITmedia AI+・生成AIの影響が大きい職種、初任給が11%減……中途も　転職も減り、賃金交渉で企業側有利　米国雇用データ分析</p>
+<details class="more"><summary>くわしく読む</summary><p>ナバーラ大学などの研究は、生成AIへの曝露度が高い職種ではChatGPT公開後、初任給が11%低下し、中途採用の賃金も伸び悩んだことを米国の雇用データで示した。転職率も低下しており、求職者の選択肢が減ることで賃金交渉では企業側が有利になっている。生成AIの影響を受けやすい職種では、賃金低下圧力と労働流動性の低下を実務上のリスクとして意識する必要がある。</p><p class="tags">#生成ai</p></details></article></section>
+<footer class="foot"><p>各サイトの公開記事へのリンクです。一言と話題の分け方は自動生成です。</p><p>作成 2026-12-15 12:15</p></footer>
+</div>
+</body>
+</html>
