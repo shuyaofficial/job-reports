@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja" data-job="ronbun">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>論文分析 2026-12-24</title>
+<style>
+:root{--paper:#fcfbf9;--surface:#ffffff;--ink:#211e19;--ink-2:#625b50;--rule:#e3ded3;--strong:#211e19;--good:#1f6b4a;--warn:#8a5208;--bad:#a3302a;--on:#ffffff;--accent:#2c4a8a;--accent-soft:#e9eef8;--line:var(--rule);--ok:var(--good);--body:var(--sans);}
+[data-job="ronbun"]{--accent:#2c4a8a;--accent-soft:#e9eef8}
+[data-job="keizai"]{--accent:#8f2f2a;--accent-soft:#f7eae8}
+[data-job="vendor"]{--accent:#1d6652;--accent-soft:#e6f2ee}
+[data-job="site"]{--accent:#8a5210;--accent-soft:#f6ecdd}
+[data-job="private"]{--accent:#5b3f7a;--accent-soft:#f0eaf6}
+@media (prefers-color-scheme:dark){:root{--paper:#181613;--surface:#211e1a;--ink:#efe9de;--ink-2:#b3ab9b;--rule:#3a352c;--strong:#efe9de;--good:#7fd0a4;--warn:#e9b565;--bad:#f09a92;--on:#181613;--accent:#9db6ee;--accent-soft:#232b3d;color-scheme:dark}[data-job="ronbun"]{--accent:#9db6ee;--accent-soft:#232b3d}[data-job="keizai"]{--accent:#eaa29b;--accent-soft:#3a2523}[data-job="vendor"]{--accent:#84cdb5;--accent-soft:#1d302a}[data-job="site"]{--accent:#e2b477;--accent-soft:#33291b}[data-job="private"]{--accent:#c9b0e6;--accent-soft:#2d2438}}
+
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;--head:var(--serif)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.page{max-width:720px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+b{font-weight:700}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:8px;border-bottom:3px double var(--strong)}
+.mast .job{font-family:var(--head);font-weight:700;font-size:17px;color:var(--accent)}
+.mast time{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-size:27px;line-height:1.5;margin:20px 0 6px}
+.deck{color:var(--ink-2);font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+h2 .count{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-left:10px;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2)}
+/* 選別の一覧（先に読むなら・全部の一覧） */
+.tri{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tri li{border-bottom:1px solid var(--rule)}
+.tri a{display:grid;grid-template-columns:1.7em 1fr auto;gap:2px 8px;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none}
+.tri .no{font-family:var(--head);font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.tri b{display:block;line-height:1.5}
+.tri .sub{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.tri .tag{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tri a:hover b,.tri a:focus-visible b{text-decoration:underline}
+.star{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* グラフ（SVG） */
+.charts{display:grid;gap:8px 32px}
+.charts h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.chart{display:block;width:100%;max-width:400px;height:auto}
+.chart text{font:13px var(--sans);fill:var(--ink)}
+.chart .n{font-weight:700}
+.chart .legend{font-size:12px;fill:var(--ink-2)}
+.chart rect{fill:var(--accent)}
+.chart rect.g{fill:var(--good)} .chart rect.l{fill:var(--bad)} .chart rect.m{fill:var(--ink-2)}
+.chart a:hover text,.chart a:focus-visible text{text-decoration:underline}
+@media (min-width:640px){.charts.two{grid-template-columns:1fr 1fr}}
+/* 1 件ぶん */
+.item{padding:26px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 2px;font-size:14px;color:var(--ink-2)}
+.item .meta .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.item h3{font-size:21px}
+.concl{margin:6px 0 12px}
+.num{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px}
+.num b{font-family:var(--head);font-size:34px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:0 28px}
+.src{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+.item .src{margin-top:0}
+/* 流れの図: 困りごと → やったこと → 結果 */
+.flow3{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:stretch;margin:0 0 6px}
+.flow3>div{border:1px solid var(--rule);padding:8px 8px 9px;font-size:13px;line-height:1.6;background:var(--surface)}
+.flow3 b{display:block;font-size:12px;color:var(--ink-2);margin-bottom:2px}
+.flow3 .key{border-color:var(--accent);background:var(--accent-soft)}
+.flow3 .key b{color:var(--accent)}
+.flow3 i,.omoteura i{align-self:center;justify-self:center;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink-2)}
+/* 経済の裏側: 表と裏、得をする側・困る側 */
+.kind{margin:44px 0 0;padding-top:12px;border-top:1px solid var(--strong);font-size:14px;font-weight:700;color:var(--accent)}
+.case h2{border:0;margin:4px 0 8px;padding:0;font-size:23px}
+.omoteura{display:grid;grid-template-columns:1fr 14px 1.15fr;align-items:stretch;margin:4px 0 16px}
+.omoteura>div{padding:10px 10px 11px;font-size:14px;line-height:1.65;border:1px solid var(--rule);background:var(--surface)}
+.omoteura b{display:block;font-size:12px;margin-bottom:2px}
+.omoteura .omote{color:var(--ink-2)}
+.omoteura .ura{border-color:var(--accent);background:var(--accent-soft)}
+.omoteura .ura b{color:var(--accent)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.sides section{border-top:3px solid var(--good);padding-top:8px;min-width:0}
+.sides section:only-child{grid-column:1/-1}
+.sides .lose{border-top-color:var(--bad)}
+.sides h3{font-family:var(--sans);font-size:14px;color:var(--good);margin:0 0 4px}
+.sides .lose h3{color:var(--bad)}
+.sides ul,.mixed ul{list-style:none;margin:0;padding:0}
+.sides li,.mixed li{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink-2)}
+.sides li b,.mixed li b{display:block;font-size:14px;color:var(--ink)}
+.mixed{border-top:3px solid var(--rule);padding-top:8px;margin:0 0 8px}
+.mixed h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.lesson{margin:14px 0 6px;padding-left:14px;border-left:3px solid var(--accent);font-family:var(--head);font-size:19px;line-height:1.6}
+/* 論文の流れ（くわしく読むの中） */
+.flow{margin:0;border-top:1px solid var(--rule)}
+.flow>div{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow dt{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.95}
+.flow dd{margin:0;font-size:15px;line-height:1.75}
+.flow .key{background:var(--accent-soft);margin:0 -10px;padding:10px;border-bottom-color:transparent}
+.flow .key dt{color:var(--accent)}
+/* たたんだ長文 */
+.more summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);cursor:pointer}
+.more[open] summary{color:var(--ink-2)}
+.more h4{font-family:var(--sans);font-size:14px;margin:14px 0 2px}
+.more p{font-size:15px;margin:0 0 10px}
+/* ベンダー週次: 早見表と詳細 */
+.points{margin:0;padding-left:1.3em}.points li{margin:8px 0}
+.caveat{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;line-height:1.6}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--strong)}
+.board tr.grp th{font-size:13px;color:var(--ink-2);padding-top:18px}
+.board td:last-child,.board th:last-child{padding-right:0}
+.board td{white-space:nowrap}
+.quiet{color:var(--ink-2)}
+.sev{white-space:nowrap;font-weight:700}
+.sev::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:currentColor}
+.sev.crit{color:var(--bad)} .sev.high{color:var(--warn)} .sev.med{color:var(--ink-2)}
+.cmp{min-width:600px}
+.vend{margin:22px 0 0;scroll-margin-top:12px}
+.vend h3{font-family:var(--sans);font-size:17px}
+.vend ul{margin:6px 0 0;padding-left:1.2em}.vend li{margin:6px 0;font-size:15px}
+/* サイト分析: 話題ごとの記事 */
+.source{scroll-margin-top:12px}
+.row{padding:12px 0 2px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:16px;line-height:1.55}
+.row h3 a{color:var(--ink)}
+.row .sub{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.row .tags{font-size:13px;color:var(--ink-2)}
+/* きょうのまとめ（目次） */
+.front h2 a{color:var(--accent);text-decoration:none}
+.front .say{font-family:var(--head);font-size:18px;line-height:1.6;margin:0 0 8px}
+.tops{margin:0;padding-left:1.3em}.tops li{margin:6px 0}
+.go{margin:8px 0 0;font-size:14px}
+.hist h3{font-size:17px;margin:22px 0 6px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+.idx a{font-weight:600;font-variant-numeric:tabular-nums}
+.idx .say{flex:1 1 100%;font-size:13px;color:var(--ink-2);line-height:1.6}
+.due{font-size:13px;color:var(--ink-2)}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 8px;white-space:nowrap}
+.c-ok{color:var(--good)} .c-wait{color:var(--warn)} .c-no{color:var(--ink-2)}
+/* 印・図・数字のタイル・区画 */
+.mast .only{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;margin-left:8px;white-space:nowrap}
+.fig{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font:12px var(--sans);fill:var(--ink-2)}
+.fig .v{font-weight:700;fill:var(--ink);font-size:13px}
+.fig .on{fill:var(--accent);stroke:var(--accent)}
+.fig .mid{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .off{fill:none;stroke:var(--rule);stroke-dasharray:4 3}
+.fig .onv{fill:var(--paper);font-weight:700;font-size:13px}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2}
+.fig .dot{fill:var(--accent)}
+.fig .axis{stroke:var(--rule);stroke-width:1}
+.fig .bar{fill:var(--accent)} .fig .bar.now{fill:var(--accent-soft);stroke:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:14px 0 6px}
+.tiles .num{margin:0}
+.tiles .num b{font-size:26px}
+table.plain td:last-child,table.plain th:last-child{text-align:right;white-space:nowrap}
+table.plain th,table.plain td:first-child{white-space:nowrap}
+table.wide{min-width:560px}
+table.wide td{white-space:nowrap}
+.front h2 .count{display:inline-block}
+table.kv th{white-space:nowrap;padding-right:16px}
+.todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{display:grid;grid-template-columns:1.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"□";color:var(--accent)}
+.private-zone{margin-top:56px;padding-top:8px;border-top:3px double var(--strong)}
+.private-zone>h2{border:0;margin:8px 0 0;padding:0}
+.private-zone>.deck{margin-bottom:8px}
+.private-zone .front:first-of-type h2{margin-top:24px}
+.bots{margin-top:44px;padding-top:12px;border-top:1px solid var(--strong)}
+.bots h3{margin-top:0}
+/* 末尾 */
+.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><span class="job">論文分析</span><time>2026年12月24日(木)</time></header>
+<h1>AIの実験と追跡、軽量化が実務に近づいた一日</h1>
+<p class="deck">論文 8 本・先に読むなら 3 本</p>
+<h2>先に読むなら</h2>
+<ol class="tri">
+<li><a href="#p5"><span class="no">5</span><span><b>安く誤処理を多く発見する仕組み</b><span class="sub">費用を半減しつつ有効バグを増やす実用策</span></span><span class="tag"></span></a></li>
+<li><a href="#p7"><span class="no">7</span><span><b>一つのモデルから容量別の小型版を作成</b><span class="sub">一つの保存で容量別の版を作れる即戦力</span></span><span class="tag"></span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>少ない点追跡でも周囲の文脈で高精度</b><span class="sub">高速で省メモリな点追跡を現場で使える</span></span><span class="tag"></span></a></li>
+</ol>
+<h2>分野ごとの本数</h2>
+<svg class="chart" viewBox="0 0 360 140" role="img" aria-label="分野ごとの本数。AI評価 3、動画解析 2、画像処理 1、ソフトウェア 1、動画制作 1"><text x="0" y="18">AI評価</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">3</text><text x="0" y="46">動画解析</text><rect x="126" y="35" width="127" height="14"/><text class="n" x="261" y="46">2</text><text x="0" y="74">画像処理</text><rect x="126" y="63" width="63" height="14"/><text class="n" x="197" y="74">1</text><text x="0" y="102">ソフトウェア</text><rect x="126" y="91" width="63" height="14"/><text class="n" x="197" y="102">1</text><text x="0" y="130">動画制作</text><rect x="126" y="119" width="63" height="14"/><text class="n" x="197" y="130">1</text></svg>
+<h2>8 本の一覧</h2>
+<ol class="tri">
+<li><a href="#p1"><span class="no">1</span><span><b>未知法則を実験で発見できるか測定</b></span><span class="tag">AI評価</span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>少ない点追跡でも周囲の文脈で高精度</b></span><span class="tag">動画解析</span></a></li>
+<li><a href="#p3"><span class="no">3</span><span><b>繰り返す畳み込みが注意機構を上回る</b></span><span class="tag">画像処理</span></a></li>
+<li><a href="#p4"><span class="no">4</span><span><b>一人称動画と体動きを一括生成</b></span><span class="tag">動画解析</span></a></li>
+<li><a href="#p5"><span class="no">5</span><span><b>安く誤処理を多く発見する仕組み</b></span><span class="tag">ソフトウェア</span></a></li>
+<li><a href="#p6"><span class="no">6</span><span><b>古い統計手法の急増にAI影響か</b></span><span class="tag">AI評価</span></a></li>
+<li><a href="#p7"><span class="no">7</span><span><b>一つのモデルから容量別の小型版を作成</b></span><span class="tag">AI評価</span></a></li>
+<li><a href="#p8"><span class="no">8</span><span><b>承認計画に沿って動画制作を再現可能に</b></span><span class="tag">動画制作</span></a></li>
+</ol>
+<h2>1 本ずつ</h2>
+<article class="item" id="p1">
+<p class="meta"><span class="no">1 / 8</span><span>AI評価</span></p>
+<h3>未知法則を実験で発見できるか測定</h3>
+<p class="concl">画像観測のみで実験し裏付ける発見は先端モデルが圧倒的に得意だった</p>
+<p class="num"><b>80.2%</b><span>最良モデルの完了率</span></p>
+<div class="flow3"><div><b>困りごと</b>予測だけでは本当の発見か判断できない</div><i></i><div><b>やったこと</b>未知法則の実験場348件で検証した</div><i></i><div class="key"><b>結果</b>先端モデルも完了には限界があり弱い型は低迷した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>AIエージェントが未知の科学法則を自ら実験して発見できるかを測るベンチマークAlienLabを提案し、最高位のプロプライエタリモデル（GPT-6.3-Astra）が80.2%を完了する一方、最高位のオープンウェイトモデル（DeepSeek-V4.1-Flash-1214）は14.7%にとどまる大きな差を示した。</p><dl class="flow"><div><dt>背景</dt><dd>既存ベンチマークは数値・テキスト結果を返すか、既知の科学がそのまま成り立つ実験環境であり、「エージェントが知らないが評価者は知る法則」や「予測だけでなく自らの実験で裏付けられた発見」を評価できなかった。</dd></div><div><dt>手法</dt><dd>大学レベルの物理・化学・生物・地球科学実験に基づく116のレイトレース3Dラボ（各3インスタンス、計348）を構築し、各インスタンスで現実の法則1〜3個を反事実的な「alien law」に置換した。エージェントはPythonで実験を実行し、結果を画像でのみ観測して実行可能な仮説を提出し、法則は未見条件での予測成功かつ自らの実験による支持があって初めて「grounded」と判定される。</dd></div><div class="key"><dt>結果</dt><dd>20モデル中、GPT-6.3-Astraが80.2%のインスタンスを完了したのに対し、最高位のオープンウェイトモデルDeepSeek-V4.1-Flash-1214は14.7%であった。オープンウェイトモデルは画像の読み誤りが多く、存在しない法則変化を主張する割合は試行の38〜64%に上り、推論努力の増加は全モデルで性能を向上させた。</dd></div><div><dt>示唆</dt><dd>予測だけでは発見を過大評価しやすく、自律的なAI科学者には視覚的証拠の正確な読み取り、実験による裏付け、そして存在しない変化の虚偽主張を避ける能力が不可欠である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37602v1" target="_blank" rel="noopener noreferrer">AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation</a><br>Wangyu Feng、Ziyu Chen、Zheyuan Yang ほか・arXiv</p>
+</article>
+<article class="item" id="p2">
+<p class="meta"><span class="no">2 / 8</span><span>動画解析</span><span class="star">注目</span></p>
+<h3>少ない点追跡でも周囲の文脈で高精度</h3>
+<p class="concl">疑似点を同時追跡し合成データのみで最良精度を達成した</p>
+<p class="num"><b>+4.5</b><span>DAVISでの改善幅</span></p>
+<div class="flow3"><div><b>困りごと</b>疎な追跡では周囲の文脈が不足していた</div><i></i><div><b>やったこと</b>周囲点を同時追跡し運動状態も予測した</div><i></i><div class="key"><b>結果</b>従来最良を超え3D追跡やカメラ推定も改善した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>CoWTracker2は、特徴ワーピングを疎な点追跡に導入し、疑似点の同時追跡で局所コンテキストを補いながら、合成データのみで学習してもTAP-Vid/RoboTAPで最良の精度を達成した。また、ワーピングが保持する生特徴から点の運動状態を予測でき、3D追跡とカメラ推定でも大幅な改善を示した。</p><dl class="flow"><div><dt>背景</dt><dd>相関ボリュームに代わる特徴ワーピングは密な点追跡で優れるが、少数の点だけを効率的・柔軟・高精度に追跡する疎な追跡には局所コンテキストが欠け、ワーピングはこれまで密追跡に限られていた。</dd></div><div><dt>手法</dt><dd>CoWTracker2はクエリ点ごとに1トークンでワープ＆リファインする疎追跡にワーピングを移植し、クエリ周囲のサポート点を同時追跡して局所コンテキストを回復する。さらに生特徴が保持される性質を利用し、線形層1つでカメラ運動とは独立に世界で動いたかどうか（運動状態）を予測する。学習は合成データKubricのみでファインチューニングする。</dd></div><div class="key"><dt>結果</dt><dd>TAP-VidとRoboTAPで密追跡手法を含む従来最良手法を上回り、AJで平均+2.0、DAVISで+4.5改善した。3Dに持ち上げるとTAPVid-3Dで最良となり、バンドル調整に運動状態と共に使うと動的5ベンチマークの平均AUC@3°がMegaSaMの77.2から86.8に向上した（Sintelでは66.4から90.7）。</dd></div><div><dt>示唆</dt><dd>疎追跡でもワーピングの単純さと精度向上が得られ、密追跡より高速・低メモリ（DAVISで19GB対47GB）で動作する。運動状態を内在的に予測できることで、動的コンテンツを除くカメラ推定など下流タスクにも直接利用できる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37752v1" target="_blank" rel="noopener noreferrer">CoWTracker2: Motion-Aware Sparse Point Tracking by Warping</a><br>Zihang Lai、Tom Monnier、Andrea Vedaldi・arXiv</p>
+</article>
+<article class="item" id="p3">
+<p class="meta"><span class="no">3 / 8</span><span>画像処理</span></p>
+<h3>繰り返す畳み込みが注意機構を上回る</h3>
+<p class="concl">パラメータを揃えても分類と生成の全てで優れた</p>
+<p class="num"><b>81.53%</b><span>分類トップ1精度</span></p>
+<div class="flow3"><div><b>困りごと</b>局所処理では遠い領域同士を結びにくい</div><i></i><div><b>やったこと</b>同じ畳み込み塊を繰り返し受容野を広げた</div><i></i><div class="key"><b>結果</b>分類精度で注意型モデルを上回った</div></div>
+<details class="more"><summary>くわしく読む</summary><p>ループ処理したConvNeXtは、パラメータ数を揃えたループ型Vision Transformerを画像分類・自己教師あり学習・画像生成のすべてで上回りました。ループ型視覚モデルには自己注意は必須ではなく、局所畳み込みの反復でも十分に機能することを示しています。</p><dl class="flow"><div><dt>背景</dt><dd>畳み込みは局所受容野しか持たないため、遠距離の画像領域を相互作用させるには多くの層が必要であり、1層で全体を扱える自己注意が優位でした。同一ブロックを反復するループ処理が注目される中、反復計算の基本要素として畳み込みが自己注意に代替できるかは不明でした。</dd></div><div><dt>手法</dt><dd>ConvNeXt V2を基盤とし、各ステージで学習する異なるブロック数とその繰り返し回数（パス数）を独立に選ぶ「Looped ConvNeXt」を提案。同一の局所フィルタを繰り返すことで受容野を広げ、展開時の深さと計算量を保ちながらパラメータを削減しました（例：ConvNeXt V2-T 28.6M→11.9M、約59%減）。同規模のパラメータのループ型ViTおよびループ型SiTと比較しました。</dd></div><div class="key"><dt>結果</dt><dd>ImageNet-1K分類ではパス数1〜6のいずれでも最強の評価ViTを上回り、約10 GFLOPsで12Mパラメータモデルがトップ1精度81.53%（ループ型ViT 79.50%）を達成。DINO自己教師あり学習では3.39Mパラメータでk-NN精度67.72% vs 66.66%、推論FLOPs38%減を記録。256×256のクラス条件付き生成（104Mパラメータ）ではFIDがガイダンスなし18.93 vs 24.97、ガイダンスあり3.80 vs 4.67と低値でした。</dd></div><div><dt>示唆</dt><dd>ループ処理により局所フィルタの受容野はパスごとに拡大するため、畳み込みでも全体的な画像処理が可能であり、自己注意なしでも効率的な視覚モデルを構築できます。異なるブロック数とパス数の両方の設計が重要で、学習後のパス数変更や微調整時のループ導入も可能など、パラメータ効率の高い設計指針を示しています。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37755v1" target="_blank" rel="noopener noreferrer">ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</a><br>Chaohao Yang、Jin Hong Moon、Anand Bhattad・arXiv</p>
+</article>
+<article class="item" id="p4">
+<p class="meta"><span class="no">4 / 8</span><span>動画解析</span></p>
+<h3>一人称動画と体動きを一括生成</h3>
+<p class="concl">動画と姿勢とカメラを単一モデルで同時生成できた</p>
+
+<div class="flow3"><div><b>困りごと</b>別モデルをつなぐと誤差が蓄積していた</div><i></i><div><b>やったこと</b>動画様マップで3信号を密に結合した</div><i></i><div class="key"><b>結果</b>専門モデルを超え関節誤差を半減させた</div></div>
+<details class="more"><summary>くわしく読む</summary><p>EgoUniVerseは、1台のモデルで一人称動画、メトリックな頭部カメラ軌道、重力方向に整合した全身運動を共同生成・復元・シミュレーションできる統一的な一人称世界モデルである。カメラと身体姿勢を動画のような2Dマップで表現し、姿勢多様体上のフローマッチングで3信号を密に結合することで、専門モデルを上回る精度と一貫性を実現した。</p><dl class="flow"><div><dt>背景</dt><dd>一人称動画では装着者の運動がカメラ軌道と視覚観測の双方を決定し、動画・カメラ・全身運動が本質的に結合している。既存手法は運動推定、動画生成、カメラ／手・腕の行動生成など部分的なモデルに分かれ、初期身体姿勢やメトリックな頭部軌道の入力を要することが多く、連結すると誤差が蓄積していた。</dd></div><div><dt>手法</dt><dd>カメラをレイメップ、身体を一人称レンダリングと、視野外を含む全身を固定の人体形状レイアウトで表す正準身体マップ（位置・法線マップ）として動画様2Dマップ化した。事前学習済み動画Transformerに結合した身体用タワーがこれらのマップを処理し、事前知識を拡張する。画素単位の独立ノイズでは冗長なマップから姿勢が容易に読み取れてしまうため、姿勢自体にノイズを加えてマップを再レンダリングする姿勢多様体上のフローマッチングを用い、モデルが動画に依存せざるを得ない形で3信号を密結合させた。VAEを迂回してメトリック精度も保持する。</dd></div><div class="key"><dt>結果</dt><dd>NymeriaPlusおよびEgo-Exo4Dにおいて、再構成とシミュレーションの両タスクで専門的な推定器や動画生成器を上回り、最高性能の既存推定器の世界座標系関節誤差を半減させた。初フレームとテキストのみから一貫した動画・カメラ・全身運動を共同生成できる。</dd></div><div><dt>示唆</dt><dd>初期身体姿勢を知らなくても、視覚入力のみからメトリック規模、重力方向、初期姿勢を推論でき、生成・再構成・シミュレーションを単一モデルで統一できることを示した、一人称世界モデルとして初めての成果である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37754v1" target="_blank" rel="noopener noreferrer">EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations</a><br>Kyungwon Cho、Byungjun Kim、Shengze Wang ほか・arXiv</p>
+</article>
+<article class="item" id="p5">
+<p class="meta"><span class="no">5 / 8</span><span>ソフトウェア</span><span class="star">注目</span></p>
+<h3>安く誤処理を多く発見する仕組み</h3>
+<p class="concl">生成と実行を分離し有効バグ発見を増やしながら費用を半減した</p>
+<p class="num"><b>42〜47%</b><span>費用削減率</span></p>
+<div class="flow3"><div><b>困りごと</b>候補を増やすほど有効率が崩壊していた</div><i></i><div><b>やったこと</b>生成役と実行役を分け即時通知で調整した</div><i></i><div class="key"><b>結果</b>費用を削りつつ有効バグ数と収量で上回った</div></div>
+<details class="more"><summary>くわしく読む</summary><p>単純なCPUオフロードでは候補数が増えても有効率が68%から22%へ崩壊し発見できるバグが減るというスループットのパラドックスを、FARMはLLMビルダーとCPUワーカーの分離によって解消し、コストを42〜47%削減しながら有効な誤コンパイルの発見数を上回った。</p><dl class="flow"><div><dt>背景</dt><dd>LLMコーディングエージェントはコンパイラのwrong-codeバグ検出に優れるが、CPU実行への単純なオフロードでは候補量が3.6倍になっても有効率が68%から22%へ低下し、異なる有効バグは減る。高価なLLMがジェネレータを動的に書く一方、CPU実行のフィードバックはまばらで遅延し、未定義動作（UB）でノイズが多いためである。</dd></div><div><dt>手法</dt><dd>FARMは分離型フレームワークとして、soft-doubling Thompson Samplingと有効性ゲート付きスケジューリング、ヒットやUB失敗時に短文脈のビルダーへ即時通知するイベントトリガ・コールバック、4段階遅延オンライン重複排除を組み合わせた。</dd></div><div class="key"><dt>結果</dt><dd>28組のペア実行で1回あたりのLLMコストは単独Claude Code比42〜47%削減。16回のエンドツーエンド比較では2ワーカーFARMが平均収量・バグ合併数・有効バグあたりコスト（$2.84対$13.16）で全方式を上回った（ただし小サンプルで分散は大きい）。プロジェクト全体では218件の実バグ報告（156件確認・68件修正）を行い、GCC 107件（87件確認・36件修正）、LLVM 71件（44件確認・15件修正）、Solidityコンパイラ・SMTソルバ・CompCert計40件を含む。</dd></div><div><dt>示唆</dt><dd>有効率維持の鍵は200Kの長文脈ではなく、ビルダーへの適時なフィードバックである。重い裾野の収量分布と重複排除ルールへの感度は、エージェント＋CPU型バグ探索の評価における主要な危険要因である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37731v1" target="_blank" rel="noopener noreferrer">FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation</a><br>Zhiyang Chen、Fan Long、Zhendong Su・arXiv</p>
+</article>
+<article class="item" id="p6">
+<p class="meta"><span class="no">6 / 8</span><span>AI評価</span></p>
+<h3>古い統計手法の急増にAI影響か</h3>
+<p class="concl">旧来の統計手法が最新手法並みに増え流行に遡れない例が多かった</p>
+<p class="num"><b>30%</b><span>起源を特定できない割合</span></p>
+<div class="flow3"><div><b>困りごと</b>AIが研究者の選択に与える影響は不明だった</div><i></i><div><b>やったこと</b>約10万論文から手法と起源を抽出追跡した</div><i></i><div class="key"><b>結果</b>2027年は旧手法が急増し3割が遡れなかった</div></div>
+<details class="more"><summary>くわしく読む</summary><p>ICLR 2017〜2027年の論文を分析したところ、2027年には Holm correction のような数十年前の統計手法が最新手法並みに急増し、その30%はブームを起こした近年の論文に遡れないことから、LLMが研究デザインそのものに影響し始めていることが示唆された。</p><dl class="flow"><div><dt>背景</dt><dd>LLMは執筆支援だけでなく実装・文献調査・アイデア生成まで担い、自動AI科学者も視野に入っているが、人間の研究者の問題・手法・評価の選択にどの程度影響するかは不明だった。</dd></div><div><dt>手法</dt><dd>ICLR 2017〜2027年の約10万論文からLLMを用いて問題・手法（ツール）・評価を抽出し、ツール使用の「超過利用」と引用ネットワークによる起源の追跡を行った。</dd></div><div class="key"><dt>結果</dt><dd>2027年は Holm correction などの旧統計手法が agent harness などと同程度に急増し、急増ツールの30%は近年の人気付け論文を特定できず（過去年は1%のみ）、該当28ツールは使用論文の10%で中核的貢献となっていた。また統計的手法の報告増加も確認された。</dd></div><div><dt>示唆</dt><dd>LLMは既に評価実践に強く影響しており、新手法の設計にも影響し始めている。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37726v1" target="_blank" rel="noopener noreferrer">Is Holm Correction the New &quot;Delve&quot;? Tracing AI Influence on Research Design in ICLR Submissions</a><br>Mona Schirmer、Edward Eichhorn、Metod Jazbec ほか・arXiv</p>
+</article>
+<article class="item" id="p7">
+<p class="meta"><span class="no">7 / 8</span><span>AI評価</span><span class="star">注目</span></p>
+<h3>一つのモデルから容量別の小型版を作成</h3>
+<p class="concl">半分の容量でも教師精度の9割以上を維持できた</p>
+<p class="num"><b>97.1%</b><span>半容量時の教師精度比</span></p>
+<div class="flow3"><div><b>困りごと</b>予算ごとに別モデルが必要で保存費が増えた</div><i></i><div><b>やったこと</b>専門家役を丸ごと間引き共同で再学習した</div><i></i><div class="key"><b>結果</b>従来の削減法より精度を大きく保てた</div></div>
+<details class="more"><summary>くわしく読む</summary><p>事前学習済みMoE 1つからエキスパートを丸ごと間引いた入れ子型サブモデル群を作るNested-MoEを提案した。半容量でも教師精度の93.0〜98.4%を維持し、単一チェックポイントから多様なメモリ予算へ展開できる。</p><dl class="flow"><div><dt>背景</dt><dd>MoEはトークンごとに一部エキスパートしか活性化しないが、全エキスパートをGPUメモリに保持するため、固定チェックポイントでは異なるメモリ予算に対応できない。予算ごとに別モデルを用意すると学習・保存コストが増大し、幅スライス型スーパーネットは事前学習済み射影を歪め、単発のエキスパート剪定は推論の閉包を壊す。</dd></div><div><dt>手法</dt><dd>第1段階では、符号付きエキスパート間相互作用、予算境界ごとの層入力の再計算、終了位置の保持を用いた後方エキスパート順序付けで、推論閉包を保ちながらエキスパートを丸ごと除去する。第2段階では、検証器保護付き共同蒸留により、小さいサブモデルが検証に合格したプロンプトでの重なるエキスパートへの大きいサブモデルの直接勾配を遮断し、干渉を防ぐ。</dd></div><div class="key"><dt>結果</dt><dd>7つのマルチモーダルMoEバックボーン（Qwen、GLM、DeepSeek）と9ベンチマークで、回復前は静的エキスパート剪定を上回り、回復後は幅スライス型スーパーネットを10〜36ポイント上回り、Sandwich KDを6モデルで上回った。半容量のQwen3.5-35B-A3Bは教師精度の97.1%を維持しつつBF16重みメモリを45.9%削減し、DeepSeek-V4.1-Flashは98.4%を維持し28.8%削減した。</dd></div><div><dt>示唆</dt><dd>1つのチェックポイントのエキスパート接頭辞を選ぶだけでエッジからクラウドまで各メモリ階層向けモデルを書き出せるため、モデルファミリーの保存コストと適応コストを大幅に削減できる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37744v1" target="_blank" rel="noopener noreferrer">Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE</a><br>Chongjun Tu、Wei Cheng、Peng Ye ほか・arXiv</p>
+</article>
+<article class="item" id="p8">
+<p class="meta"><span class="no">8 / 8</span><span>動画制作</span></p>
+<h3>承認計画に沿って動画制作を再現可能に</h3>
+<p class="concl">計画に基づく生成は全基準を満たし直接生成を上回った</p>
+<p class="num"><b>16/16</b><span>満たした基準数</span></p>
+<div class="flow3"><div><b>困りごと</b>単一指示では完成品にならず説明も難しかった</div><i></i><div><b>やったこと</b>計画と実行を分け承認済み計画のみ実行した</div><i></i><div class="key"><b>結果</b>全基準を満たしたが一部でカット混入も判明した</div></div>
+<details class="more"><summary>くわしく読む</summary><p>UniVA-Skillは、99のSkills・7つのPipelines・33のメディアツールからなるオープンソースのフルスタックハーネスで、承認済み計画に紐付けた実行により動画制作を再現可能・追跡可能にする。Seedance 2.5を用いた2つの対比事例では、計画に基づく生成がブリーフ基準16項目を全て満たしたのに対し、直接生成は11項目に留まった。</p><dl class="flow"><div><dt>背景</dt><dd>単一プロンプト生成ではクライアントが受け入れる完成 film にならない。商業制作ではブリーフ遵守、ショット間の一貫した制作技術、説明責任、納品後の編集可能性が求められるが、従来エージェントには制作知識がモデルやプロンプトに埋もれるクラフトギャップと、承認済み決定を覆す実行が起こりうるガバナンスギャップがある。</dd></div><div><dt>手法</dt><dd>UniVAのPlan–Actエージェント向けに、99 Skillsと7 Pipelines、33のMCPメディアツールをパッケージ化し、コーディングエージェント・再開可能なサービス・Webタイムライン編集を1つのプロトコルで統一。Skill-to-Workflow Planningはブリーフをレビュー用絵コンテ、凍結されたプロンプトを含む実行契約、検証項目へ変換し、Approval-Bound Executionは承認された計画バージョンと一致する場合のみメディア生成を実行する。</dd></div><div class="key"><dt>結果</dt><dd>Seedance 2.5による2つの対比事例で、計画に基づく film はブリーフ基準16/16を、直接生成は11/16を満たした。計画版のみがカットを跨ぐ追跡やカメラが麺屋に入る動きを示したが、12.75秒で連続すべきカメラ移動内にカットが入り生成段階の失敗も特定された。</dd></div><div><dt>示唆</dt><dd>成果物だけでなく計画からリクエスト、映像までの意思決定トレースを検証・追跡可能にし、失敗箇所の特定と作り直しを可能にする。一方で本研究は事例研究であり、承認の効果とプロンプト拡張の効果の分離や復旧・編集可能な納品の検証は未実施である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.37753v1" target="_blank" rel="noopener noreferrer">UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation</a><br>Minghui Guo、Linghao Liu、Meng Luo ほか・arXiv</p>
+</article>
+<footer class="foot"><p>出典は各論文のリンク。見出し・結論・図の文は自動生成です。</p><p>作成 2026-12-24 12:15</p></footer>
+</div>
+</body>
+</html>
