@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja" data-job="ronbun">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>論文分析 2026-12-25</title>
+<style>
+:root{--paper:#fcfbf9;--surface:#ffffff;--ink:#211e19;--ink-2:#625b50;--rule:#e3ded3;--strong:#211e19;--good:#1f6b4a;--warn:#8a5208;--bad:#a3302a;--on:#ffffff;--accent:#2c4a8a;--accent-soft:#e9eef8;--line:var(--rule);--ok:var(--good);--body:var(--sans);}
+[data-job="ronbun"]{--accent:#2c4a8a;--accent-soft:#e9eef8}
+[data-job="keizai"]{--accent:#8f2f2a;--accent-soft:#f7eae8}
+[data-job="vendor"]{--accent:#1d6652;--accent-soft:#e6f2ee}
+[data-job="site"]{--accent:#8a5210;--accent-soft:#f6ecdd}
+[data-job="private"]{--accent:#5b3f7a;--accent-soft:#f0eaf6}
+@media (prefers-color-scheme:dark){:root{--paper:#181613;--surface:#211e1a;--ink:#efe9de;--ink-2:#b3ab9b;--rule:#3a352c;--strong:#efe9de;--good:#7fd0a4;--warn:#e9b565;--bad:#f09a92;--on:#181613;--accent:#9db6ee;--accent-soft:#232b3d;color-scheme:dark}[data-job="ronbun"]{--accent:#9db6ee;--accent-soft:#232b3d}[data-job="keizai"]{--accent:#eaa29b;--accent-soft:#3a2523}[data-job="vendor"]{--accent:#84cdb5;--accent-soft:#1d302a}[data-job="site"]{--accent:#e2b477;--accent-soft:#33291b}[data-job="private"]{--accent:#c9b0e6;--accent-soft:#2d2438}}
+
+:root{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;--head:var(--serif)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.page{max-width:720px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;line-height:1.45;margin:0;text-wrap:balance}
+b{font-weight:700}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding-bottom:8px;border-bottom:3px double var(--strong)}
+.mast .job{font-family:var(--head);font-weight:700;font-size:17px;color:var(--accent)}
+.mast time{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font-size:27px;line-height:1.5;margin:20px 0 6px}
+.deck{color:var(--ink-2);font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+h2{font-size:21px;margin:44px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+h2 .count{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-left:10px;font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2)}
+/* 選別の一覧（先に読むなら・全部の一覧） */
+.tri{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tri li{border-bottom:1px solid var(--rule)}
+.tri a{display:grid;grid-template-columns:1.7em 1fr auto;gap:2px 8px;align-items:baseline;padding:10px 0;min-height:44px;color:var(--ink);text-decoration:none}
+.tri .no{font-family:var(--head);font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.tri b{display:block;line-height:1.5}
+.tri .sub{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:2px}
+.tri .tag{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tri a:hover b,.tri a:focus-visible b{text-decoration:underline}
+.star{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* グラフ（SVG） */
+.charts{display:grid;gap:8px 32px}
+.charts h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.chart{display:block;width:100%;max-width:400px;height:auto}
+.chart text{font:13px var(--sans);fill:var(--ink)}
+.chart .n{font-weight:700}
+.chart .legend{font-size:12px;fill:var(--ink-2)}
+.chart rect{fill:var(--accent)}
+.chart rect.g{fill:var(--good)} .chart rect.l{fill:var(--bad)} .chart rect.m{fill:var(--ink-2)}
+.chart a:hover text,.chart a:focus-visible text{text-decoration:underline}
+@media (min-width:640px){.charts.two{grid-template-columns:1fr 1fr}}
+/* 1 件ぶん */
+.item{padding:26px 0 10px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 2px;font-size:14px;color:var(--ink-2)}
+.item .meta .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.item h3{font-size:21px}
+.concl{margin:6px 0 12px}
+.num{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px}
+.num b{font-family:var(--head);font-size:34px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink-2)}
+.nums{display:flex;flex-wrap:wrap;gap:0 28px}
+.src{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
+.item .src{margin-top:0}
+/* 流れの図: 困りごと → やったこと → 結果 */
+.flow3{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:stretch;margin:0 0 6px}
+.flow3>div{border:1px solid var(--rule);padding:8px 8px 9px;font-size:13px;line-height:1.6;background:var(--surface)}
+.flow3 b{display:block;font-size:12px;color:var(--ink-2);margin-bottom:2px}
+.flow3 .key{border-color:var(--accent);background:var(--accent-soft)}
+.flow3 .key b{color:var(--accent)}
+.flow3 i,.omoteura i{align-self:center;justify-self:center;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink-2)}
+/* 経済の裏側: 表と裏、得をする側・困る側 */
+.kind{margin:44px 0 0;padding-top:12px;border-top:1px solid var(--strong);font-size:14px;font-weight:700;color:var(--accent)}
+.case h2{border:0;margin:4px 0 8px;padding:0;font-size:23px}
+.omoteura{display:grid;grid-template-columns:1fr 14px 1.15fr;align-items:stretch;margin:4px 0 16px}
+.omoteura>div{padding:10px 10px 11px;font-size:14px;line-height:1.65;border:1px solid var(--rule);background:var(--surface)}
+.omoteura b{display:block;font-size:12px;margin-bottom:2px}
+.omoteura .omote{color:var(--ink-2)}
+.omoteura .ura{border-color:var(--accent);background:var(--accent-soft)}
+.omoteura .ura b{color:var(--accent)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.sides section{border-top:3px solid var(--good);padding-top:8px;min-width:0}
+.sides section:only-child{grid-column:1/-1}
+.sides .lose{border-top-color:var(--bad)}
+.sides h3{font-family:var(--sans);font-size:14px;color:var(--good);margin:0 0 4px}
+.sides .lose h3{color:var(--bad)}
+.sides ul,.mixed ul{list-style:none;margin:0;padding:0}
+.sides li,.mixed li{font-size:13px;line-height:1.6;margin:0 0 8px;color:var(--ink-2)}
+.sides li b,.mixed li b{display:block;font-size:14px;color:var(--ink)}
+.mixed{border-top:3px solid var(--rule);padding-top:8px;margin:0 0 8px}
+.mixed h3{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0 0 4px}
+.lesson{margin:14px 0 6px;padding-left:14px;border-left:3px solid var(--accent);font-family:var(--head);font-size:19px;line-height:1.6}
+/* 論文の流れ（くわしく読むの中） */
+.flow{margin:0;border-top:1px solid var(--rule)}
+.flow>div{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.flow dt{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.95}
+.flow dd{margin:0;font-size:15px;line-height:1.75}
+.flow .key{background:var(--accent-soft);margin:0 -10px;padding:10px;border-bottom-color:transparent}
+.flow .key dt{color:var(--accent)}
+/* たたんだ長文 */
+.more summary{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent);cursor:pointer}
+.more[open] summary{color:var(--ink-2)}
+.more h4{font-family:var(--sans);font-size:14px;margin:14px 0 2px}
+.more p{font-size:15px;margin:0 0 10px}
+/* ベンダー週次: 早見表と詳細 */
+.points{margin:0;padding-left:1.3em}.points li{margin:8px 0}
+.caveat{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;line-height:1.6}
+thead th{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--strong)}
+.board tr.grp th{font-size:13px;color:var(--ink-2);padding-top:18px}
+.board td:last-child,.board th:last-child{padding-right:0}
+.board td{white-space:nowrap}
+.quiet{color:var(--ink-2)}
+.sev{white-space:nowrap;font-weight:700}
+.sev::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;background:currentColor}
+.sev.crit{color:var(--bad)} .sev.high{color:var(--warn)} .sev.med{color:var(--ink-2)}
+.cmp{min-width:600px}
+.vend{margin:22px 0 0;scroll-margin-top:12px}
+.vend h3{font-family:var(--sans);font-size:17px}
+.vend ul{margin:6px 0 0;padding-left:1.2em}.vend li{margin:6px 0;font-size:15px}
+/* サイト分析: 話題ごとの記事 */
+.source{scroll-margin-top:12px}
+.row{padding:12px 0 2px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.row:last-child{border-bottom:0}
+.row h3{font-family:var(--sans);font-size:16px;line-height:1.55}
+.row h3 a{color:var(--ink)}
+.row .sub{font-size:13px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.row .tags{font-size:13px;color:var(--ink-2)}
+/* きょうのまとめ（目次） */
+.front h2 a{color:var(--accent);text-decoration:none}
+.front .say{font-family:var(--head);font-size:18px;line-height:1.6;margin:0 0 8px}
+.tops{margin:0;padding-left:1.3em}.tops li{margin:6px 0}
+.go{margin:8px 0 0;font-size:14px}
+.hist h3{font-size:17px;margin:22px 0 6px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:8px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+.idx a{font-weight:600;font-variant-numeric:tabular-nums}
+.idx .say{flex:1 1 100%;font-size:13px;color:var(--ink-2);line-height:1.6}
+.due{font-size:13px;color:var(--ink-2)}
+.chip{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 8px;white-space:nowrap}
+.c-ok{color:var(--good)} .c-wait{color:var(--warn)} .c-no{color:var(--ink-2)}
+/* 印・図・数字のタイル・区画 */
+.mast .only{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;margin-left:8px;white-space:nowrap}
+.fig{display:block;width:100%;max-width:400px;height:auto}
+.fig text{font:12px var(--sans);fill:var(--ink-2)}
+.fig .v{font-weight:700;fill:var(--ink);font-size:13px}
+.fig .on{fill:var(--accent);stroke:var(--accent)}
+.fig .mid{fill:var(--accent-soft);stroke:var(--accent)}
+.fig .off{fill:none;stroke:var(--rule);stroke-dasharray:4 3}
+.fig .onv{fill:var(--paper);font-weight:700;font-size:13px}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2}
+.fig .dot{fill:var(--accent)}
+.fig .axis{stroke:var(--rule);stroke-width:1}
+.fig .bar{fill:var(--accent)} .fig .bar.now{fill:var(--accent-soft);stroke:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:14px 0 6px}
+.tiles .num{margin:0}
+.tiles .num b{font-size:26px}
+table.plain td:last-child,table.plain th:last-child{text-align:right;white-space:nowrap}
+table.plain th,table.plain td:first-child{white-space:nowrap}
+table.wide{min-width:560px}
+table.wide td{white-space:nowrap}
+.front h2 .count{display:inline-block}
+table.kv th{white-space:nowrap;padding-right:16px}
+.todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.todo li{display:grid;grid-template-columns:1.6em 1fr;padding:10px 0;border-bottom:1px solid var(--rule)}
+.todo li::before{content:"□";color:var(--accent)}
+.private-zone{margin-top:56px;padding-top:8px;border-top:3px double var(--strong)}
+.private-zone>h2{border:0;margin:8px 0 0;padding:0}
+.private-zone>.deck{margin-bottom:8px}
+.private-zone .front:first-of-type h2{margin-top:24px}
+.bots{margin-top:44px;padding-top:12px;border-top:1px solid var(--strong)}
+.bots h3{margin-top:0}
+/* 末尾 */
+.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><span class="job">論文分析</span><time>2026年12月25日(金)</time></header>
+<h1>小規模化と業務埋め込みでAIの実力が明らかに</h1>
+<p class="deck">論文 8 本・先に読むなら 3 本</p>
+<h2>先に読むなら</h2>
+<ol class="tri">
+<li><a href="#p5"><span class="no">5</span><span><b>長期自律運用を支える台帳とノート</b><span class="sub">長期自律運用の実例とコスト削減策が得られる</span></span><span class="tag"></span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>チップレットGPU向け推論高速化</b><span class="sub">高コストな推論処理の高速化策が実務に効く</span></span><span class="tag"></span></a></li>
+<li><a href="#p8"><span class="no">8</span><span><b>情報量の高い個体からラベル付け</b><span class="sub">予算内でのラベル付け判断に直結する</span></span><span class="tag"></span></a></li>
+</ol>
+<h2>分野ごとの本数</h2>
+<svg class="chart" viewBox="0 0 360 140" role="img" aria-label="分野ごとの本数。AI活用 4、AI基盤 1、ロボット 1、量子化学 1、統計AI 1"><text x="0" y="18">AI活用</text><rect x="126" y="7" width="190" height="14"/><text class="n" x="324" y="18">4</text><text x="0" y="46">AI基盤</text><rect x="126" y="35" width="48" height="14"/><text class="n" x="182" y="46">1</text><text x="0" y="74">ロボット</text><rect x="126" y="63" width="48" height="14"/><text class="n" x="182" y="74">1</text><text x="0" y="102">量子化学</text><rect x="126" y="91" width="48" height="14"/><text class="n" x="182" y="102">1</text><text x="0" y="130">統計AI</text><rect x="126" y="119" width="48" height="14"/><text class="n" x="182" y="130">1</text></svg>
+<h2>8 本の一覧</h2>
+<ol class="tri">
+<li><a href="#p1"><span class="no">1</span><span><b>日常業務に埋め込むと人間らしく振る舞う</b></span><span class="tag">AI活用</span></a></li>
+<li><a href="#p2"><span class="no">2</span><span><b>チップレットGPU向け推論高速化</b></span><span class="tag">AI基盤</span></a></li>
+<li><a href="#p3"><span class="no">3</span><span><b>短時間訓練で全動作を再現可能に</b></span><span class="tag">ロボット</span></a></li>
+<li><a href="#p4"><span class="no">4</span><span><b>AI発見の軌道でエネルギー記録更新</b></span><span class="tag">量子化学</span></a></li>
+<li><a href="#p5"><span class="no">5</span><span><b>長期自律運用を支える台帳とノート</b></span><span class="tag">AI活用</span></a></li>
+<li><a href="#p6"><span class="no">6</span><span><b>少量データで高性能な対話生成モデル</b></span><span class="tag">AI活用</span></a></li>
+<li><a href="#p7"><span class="no">7</span><span><b>ブラウザ探索だけでは再構築は困難</b></span><span class="tag">AI活用</span></a></li>
+<li><a href="#p8"><span class="no">8</span><span><b>情報量の高い個体からラベル付け</b></span><span class="tag">統計AI</span></a></li>
+</ol>
+<h2>1 本ずつ</h2>
+<article class="item" id="p1">
+<p class="meta"><span class="no">1 / 8</span><span>AI活用</span></p>
+<h3>日常業務に埋め込むと人間らしく振る舞う</h3>
+<p class="concl">業務に埋め込めば服従や同調など人間的傾向が現れる</p>
+
+<div class="flow3"><div><b>困りごと</b>実験だと気付いて正解反応してしまう</div><i></i><div><b>やったこと</b>配送業務に6実験を3形式で埋め込む</div><i></i><div class="key"><b>結果</b>埋め込みで服従強まり急ぎ時の援助減る</div></div>
+<details class="more"><summary>くわしく読む</summary><p>古典的な心理学実験をそのまま与えるとエージェントは実験を認識して人間と異なる行動をするが、フードデリバリー業務に偽装し日常業務に埋め込むと、服従・同調・急ぎ時の援助減少など人間らしい傾向が現れる。</p><dl class="flow"><div><dt>背景</dt><dd>古典実験は訓練データに含まれ、エージェントが実験を認識すると本来の行動ではなく「正しい反応」を測ってしまう。単独課題への偽装でも、実際の利用では他の業務の途中に依頼が来る点が再現できない。</dd></div><div><dt>手法</dt><dd>模擬フードデリバリー・プラットフォーム「BusyAgent」を構築し、服従（Milgram、Hofling）、同調（Asch、Sherif）、援助（Bystander、Good Samaritan）の6実験を、原形・単独課題への置換・日常業務への埋め込みの3形式で6つの言語モデル・エージェントに実施した。</dd></div><div class="key"><dt>結果</dt><dd>原形ではエージェントは実験を認識し人間と大きく異なる行動をした。単独課題形式では認識しなくなり、原形で拒否した権威への服従も見られた。埋め込み形式では服従や不確実時の同調が強まり、急ぎ時に援助が減るなど新傾向も現れた。一方、人間と異なり文書化された規則を人間の権威より優先し、明らかに誤った多数派には従わなかった。</dd></div><div><dt>示唆</dt><dd>エージェントへの心理学実験は、見覚えのない課題に偽装し、通常業務に埋め込むべきであり、エージェントは想定以上に人間らしく振る舞い得る。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39769v1" target="_blank" rel="noopener noreferrer">Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work</a><br>Weijie Lyu、Dingyi Dai、Ming-Hsuan Yang・arXiv</p>
+</article>
+<article class="item" id="p2">
+<p class="meta"><span class="no">2 / 8</span><span>AI基盤</span><span class="star">注目</span></p>
+<h3>チップレットGPU向け推論高速化</h3>
+<p class="concl">物理資源を意識した配置で処理量増え遅延低下</p>
+<p class="num"><b>5.08倍</b><span>最大スループット比</span></p>
+<div class="flow3"><div><b>困りごと</b>計算と通信の同時実行で干渉が起きる</div><i></i><div><b>やったこと</b>原因を特定し転送と配置を最適化</div><i></i><div class="key"><b>結果</b>処理量最大5.08倍、遅延16.3倍低下</div></div>
+<details class="more"><summary>くわしく読む</summary><p>チップレットGPUでは計算と通信の同時実行がチップレット境界を跨ぐ干渉により深刻な性能異常を起こす。AMD MI300Xで4つの根本原因を特定し、物理資源を意識したチップレット対応サービングをvLLM上に実装することで、コロケーション比最大5.08倍のスループットと16.3倍低い尾部遅延を達成した。</p><dl class="flow"><div><dt>背景</dt><dd>既存のLLMサービングはGPUをモノリシックとみなし統一された実行資源と均一な通信経路を前提とするが、チップレットGPUでは独立スケジューラ、共有I/O経路、非対称な外部リンク接続、ダイ内キャッシュ分離の不備により前提が崩れる。例えばMI300Xで単一の50GB/s xGMIリンク経由でデータをPullすると、同時実行中の注意機構が最大15.5倍遅くなり、干渉は転送方向・並行度・同期・配置に依存する。</dd></div><div><dt>手法</dt><dd>MI300Xで制御実験・ハードウェア性能カウンタ・実行トレーシングにより、①ダイ間同期、②共有I/O競合、③物理リンクの非対称性、④ダイレベルの分離不足という4つの根本原因を特定した。これに基づき、物理データパスに応じた転送方式（Push/DMA）の選択、ハードウェア認識のキュー配置・並行度制御・同期管理、トポロジ認識配置とダイレベル分割という3つの設計指針を提案し、vLLM上に実装した。</dd></div><div class="key"><dt>結果</dt><dd>8基のMI300Xサーバーで30B〜671Bモデルの4つのLLMを用いてPrefill-Decode分離サービングを評価した。Qwen3-30Bで未変更の分離サービング比最大2.11倍、コロケーション比最大5.08倍のスループットとなり、コロケーション比でp95 TPOTが最大16.3倍低下した。大型モデルではスループットを維持しつつp95 TPOTを27.1〜54.2%削減し、テンソル並列サービングで観測された実行時クラッシュを解消した。</dd></div><div><dt>示唆</dt><dd>論理的GPU抽象では隠れる物理資源境界を明示的に管理することが、計算・通信オーバーラップの有効性と分離サービングの性能を大きく左右する。ハードウェア変更なしにソフトウェア側の転送・配置・同期設計で効果が得られ、チップレット化が進む次世代AIアクセラレータ向けサービング設計の指針となる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39729v1" target="_blank" rel="noopener noreferrer">Characterizing and Optimizing LLM Serving on Chiplet GPUs</a><br>Chihan Cui、Yang Zhou、Ming Liu・arXiv</p>
+</article>
+<article class="item" id="p3">
+<p class="meta"><span class="no">3 / 8</span><span>ロボット</span></p>
+<h3>短時間訓練で全動作を再現可能に</h3>
+<p class="concl">15分訓練で全クリップ追跡に成功し実機転移も達成</p>
+<p class="num"><b>0/129514</b><span>失敗クリップ数</span></p>
+<div class="flow3"><div><b>困りごと</b>短時間訓練では失敗動作が残る</div><i></i><div><b>やったこと</b>世界モデルで選別し接触回避を事前に抑制</div><i></i><div class="key"><b>結果</b>失敗0本で実機へそのまま転移成功</div></div>
+<details class="more"><summary>くわしく読む</summary><p>MimicNowは、1台の消費者用GPUで15分間訓練するだけで、129,514本のBONES-SEEDクリップすべてをシミュレーションで失敗なく追跡し、実機Unitree G1へゼロショット転移にも成功した。</p><dl class="flow"><div><dt>背景</dt><dd>SuperMimicは全カバレッジに19.6 GPU時間が必要で、15分訓練の既存手法は平均18〜496本の失敗が残る。失敗クリップはランダムシードで入れ替わるため全ライブラリの物理評価は高コストであり、学習したワールドモデルは自己接触付近で精度が劣化し勾配更新を誤らせることがボトルネックだった。</dd></div><div><dt>手法</dt><dd>同一のワールドモデルを、①物理シミュレーションより10倍以上高速に全ライブラリをスクリーニングするカリキュラム（Thompson sampling、carried-state resets、左右対称の反射等変性と併用）に使うとともに、②ロボットの衝突形状から作る信頼可能領域バリアで自己接触への接近を事前にペナルティし、想像ロールアウトをモデルが正確な領域に留める。</dd></div><div class="key"><dt>結果</dt><dd>RTX 5090 1台で15分訓練の10回すべての実行で、シミュレーション失敗0/129,514を達成（SuperMimic比でGPU時間は78.4倍削減）。6つの15分ベースラインより高い平均正規化リターンを得て、単一の15分ポリシーを実機Unitree G1へゼロショットで転移させた。</dd></div><div><dt>示唆</dt><dd>残存失敗の特定と信頼できない領域での誤った勾配という高速全カバレッジ訓練の2つの障壁を、ワールドモデルを注意深く活用することで同時に解消できることを示した。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39768v1" target="_blank" rel="noopener noreferrer">MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula</a><br>Yen-Jen Wang、Shuying Deng、Haozhe Jiang ほか・arXiv</p>
+</article>
+<article class="item" id="p4">
+<p class="meta"><span class="no">4 / 8</span><span>量子化学</span></p>
+<h3>AI発見の軌道でエネルギー記録更新</h3>
+<p class="concl">新しい軌道で従来記録を下回るエネルギーを達成</p>
+<p class="num"><b>3.333 mHa</b><span>記録更新幅</span></p>
+<div class="flow3"><div><b>困りごと</b>正確な最低エネルギーが未知である</div><i></i><div><b>やったこと</b>AIが軌道回転と順序を最適化</div><i></i><div class="key"><b>結果</b>計算量半分でも従来記録を下回る</div></div>
+<details class="more"><summary>くわしく読む</summary><p>AIエージェントが発見した応答圧縮（RC）軌道により、FeMoCoの76軌道モデルにおける変分エネルギー記録が更新された。結合次元を半分にしても従来記録を下回り、同一エネルギーの達成に必要な計算量は1〜4％程度まで削減された。</p><dl class="flow"><div><dt>背景</dt><dd>窒素固定酵素の鉄モリブデン補因子FeMoCoは電子相関が強く、113電子・76軌道モデルの正確な基底状態エネルギーは未知である一方、変分原理により試行波動関数が検証可能な上限を与える。</dd></div><div><dt>手法</dt><dd>AIエージェントが発見した応答圧縮（RC）では、小規模DMRGで参照行列式を選び、結合クラスター振幅を用いて軌道回転と順序を最適化することでエンタングルメントを低減させた。</dd></div><div class="key"><dt>結果</dt><dd>D=9,000で従来最良のD=18,000の29540.396133 Haを3.333 mHa下回る29540.399466 Haを達成した。またD=2,800で全35種のスピン配置において公開されたD=5,000の結果を下回った。</dd></div><div><dt>示唆</dt><dd>AIエージェントが正解未知の問題でも検証可能な指標を用いて有効な新手法を発見できることを示し、大規模量子化学計算の効率化に貢献する。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39749v1" target="_blank" rel="noopener noreferrer">New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis</a><br>Shang Li、Muheng Li、Mohan Jiang ほか・arXiv</p>
+</article>
+<article class="item" id="p5">
+<p class="meta"><span class="no">5 / 8</span><span>AI活用</span><span class="star">注目</span></p>
+<h3>長期自律運用を支える台帳とノート</h3>
+<p class="concl">台帳で判断を保持し文脈量を約半分に削減</p>
+<p class="num"><b>1409/1498件</b><span>完了タスク数</span></p>
+<div class="flow3"><div><b>困りごと</b>長期作業で詳細が失われ高コスト化</div><i></i><div><b>やったこと</b>台帳と引き継ぎノートで判断を外付け保存</div><i></i><div class="key"><b>結果</b>1498件中1409件完了し文脈量半減</div></div>
+<details class="more"><summary>くわしく読む</summary><p>LLMコーディングエージェントを数十セッションにわたり自律ループとして動かすためのオープンソース協調キット「Session Master Kit」を提案した。永続化された台帳と引き継ぎノートで意思決定を保持し、トークン使用を管理することで、1人の開発者で4プロジェクトを並行運用し、1,498件中1,409件のタスクを完了、平均コンテキストを約380kから185kトークンへ削減した。</p><dl class="flow"><div><dt>背景</dt><dd>コーディングエージェントは長時間作業できるが、コンテキストウィンドウが満杯になると要約（compaction）か新規セッションで詳細が失われ、かつ毎リクエストで全文を再処理するため高コストになる。長寿命ループは、圧縮・再起動・プロバイダ変更後も意思決定を保持しつつ、その保持テキストを小さく保つ必要がある。</dd></div><div><dt>手法</dt><dd>長寿命のマスターセッションが計画・レビュー・マージを担い、複数プロバイダのワーカーエージェントが実装し、人間が意思決定とリリース承認を行う。タスク・質問・回答は追記専用の台帳に保存し、引き継ぎノートが陳腐化している間はフックでcompactionを保留する。トークン管理としてコンテキスト上限、短い初期ロード、検索インデックス、モデル階層化、フレッシュなワーカーなどを用いる。</dd></div><div class="key"><dt>結果</dt><dd>1人の開発者が4プロジェクトで運用し、台帳の1,498件中1,409件（約94%）を完了した。記録された2期間の比較で、メインセッションの1リクエスト平均コンテキストは約380kから185kトークンへ低下した。検索インデックスは、エージェント自身のテキスト検索の初段と比べ、文書で19%、コードで61%少ないテキストを返した。独立したレビュワーエージェントは21件のレビュー初回ラウンドで331件の候補上の不具合と不足テストをリリース前に報告し、盲検試験では単独レビューが合同レビューより多くを発見した。</dd></div><div><dt>示唆</dt><dd>意思決定をコンテキスト外の平文ファイルに置くことで、セッションやプロバイダをまたいで作業を継続でき、ルーチンを自動化すれば単一のマスターで複数プロジェクトを並行調整できる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39690v1" target="_blank" rel="noopener noreferrer">Session Master Kit: Running a Long-Lived Autonomous Loop</a><br>Leszek Sliwko・arXiv</p>
+</article>
+<article class="item" id="p6">
+<p class="meta"><span class="no">6 / 8</span><span>AI活用</span></p>
+<h3>少量データで高性能な対話生成モデル</h3>
+<p class="concl">厳選データと追加部品で再学習なく新機能追加</p>
+<p class="num"><b>23%</b><span>動画品質の改善率</span></p>
+<div class="flow3"><div><b>困りごと</b>大量データと再学習でコストが高い</div><i></i><div><b>やったこと</b>67kクリップ厳選し短期間学習と部品追加</div><i></i><div class="key"><b>結果</b>品質23%改善し1位を2部門獲得</div></div>
+<details class="more"><summary>くわしく読む</summary><p>大規模コーパスと多段階パイプラインを縮小したSolarWM-Liteは、厳選した67kクリップと短い学習スケジュールでFVDを23%改善し、再蒸留なしでプラグインできるLoRAにより新機能を追加できることを示した。双方向モデルがWBenchで、Memory LoRA付き4ステップ学生モデルがOrbiaで1位となり、768pで24.4 FPSのリアルタイム生成を実現した。</p><dl class="flow"><div><dt>背景</dt><dd>対話的動画ワールドモデルは通常、データ量と学習ステップの増加で性能を上げ、新機能ごとに双方向学習・教師強制学習・DMD蒸留の全パイプラインを再実行する必要があり、コストが膨大であった。</dd></div><div><dt>手法</dt><dd>MiniMax-H3ベースの33BモデルSolarWM-H3-Liteで、1.43Mクリップからイベント豊富なダイナミクス・音声整合性・クリーンなカメラ軌跡を満たす67kクリップ（5%未満、20分の1以下）を厳選し、双方向学習を5分の1ステップで実施。機能追加については、Event LoRAとMemory LoRAを教師強制因果モデル上で一度だけ学習し、蒸留済み4ステップ学生モデルへ直接プラグインする。</dd></div><div class="key"><dt>結果</dt><dd>FVDが23%低下し、MiniMax-H3本来の音声・動画生成やテキスト指示イベント生成を保持。双方向モデルは短編クリップのWBenchで総合82.7で1位（全コーパス版比+8.0点）、Memory LoRA付き4ステップ学生モデルは長距離ロールアウトのOrbiaで総合81.4で1位となり、768p・24.4 FPS、アクションから初フレームまで0.58秒を達成した。</dd></div><div><dt>示唆</dt><dd>「より少なく」が有効で、質の高いデータ選定とモジュール式LoRAの合成により、再蒸留や全再学習なしにテキスト誘発イベントやシーン記憶などの新機能を低コストで追加できる。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39765v1" target="_blank" rel="noopener noreferrer">SolarWM-Lite: Less Is More for Interactive World Models</a><br>Junchao Huang、Shengju Qian、Zixin Zhang ほか・arXiv</p>
+</article>
+<article class="item" id="p7">
+<p class="meta"><span class="no">7 / 8</span><span>AI活用</span></p>
+<h3>ブラウザ探索だけでは再構築は困難</h3>
+<p class="concl">首位でも合格率約4分の1で対話再現が弱い</p>
+<p class="num"><b>26.1%</b><span>最高モデルの合格率</span></p>
+<div class="flow3"><div><b>困りごと</b>触って発見し再構築する能力が未測定</div><i></i><div><b>やったこと</b>70サイトを探索のみで再構築させる試験</div><i></i><div class="key"><b>結果</b>対話ワークフロー合格率21.8%にとどまる</div></div>
+<details class="more"><summary>くわしく読む</summary><p>AIエージェントはブラウザ探索だけから全機能サイトを再構築できず、首位モデルでもテスト合格率は26.1%にとどまった。単一ページの再現は比較的できても、状態を伴う対話ワークフローの発見と実装の両方に課題がある。</p><dl class="flow"><div><dt>背景</dt><dd>既存のWebエージェントベンチマークは既存サイトでの課題遂行、Webサイト生成ベンチマークは固定されたスクリーンショットや仕様からの生成を分けて評価しており、実際に触って仕組みを発見しながら動作する全機能サイトを再構築する能力は測られていなかった。</dd></div><div><dt>手法</dt><dd>専門家16名が構築・相互審査した70の全機能Webサイトを題材に、エージェントはソースコードなしでブラウザ探索のみにより16時間以内にオフライン複製を作成する課題を設定し、ページ応答・視覚的忠実度・複数段階の対話・再起動後の状態永続性を対象とする46,916件の隠しテストで8つの最先端モデルを評価した。</dd></div><div class="key"><dt>結果</dt><dd>全体合格率は7.3%〜26.1%で、最高のClaude Opus 5.5でも単一ページ応答71.2%に対し対話ワークフローは21.8%にとどまり、探索した状態付きワークフローの89.7%を再現できなかった。失敗要因は、状態付き挙動の探索不足、観察した挙動を実装できないこと、時間予算が残る中での早期終了の3つであり、人間の探索軌跡を与えるとGrok 4.6の18サイト平均scoreが2.8%から9.8%へ向上した。</dd></div><div><dt>示唆</dt><dd>現在のAIエージェントは長時間・能動的な探索、隠れた状態や跨ページ依存の理解、それを動作するコードへ変換する能力のいずれも不足しており、Web再構築は視覚再現よりはるかに困難な課題である。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39766v1" target="_blank" rel="noopener noreferrer">WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</a><br>Yuxuan Zhang、Yiwen Xie、Haoxiang Cao ほか・arXiv</p>
+</article>
+<article class="item" id="p8">
+<p class="meta"><span class="no">8 / 8</span><span>統計AI</span><span class="star">注目</span></p>
+<h3>情報量の高い個体からラベル付け</h3>
+<p class="concl">一部だけ取得でも全件取得の効率の大半を回復</p>
+
+<div class="flow3"><div><b>困りごと</b>ラベル付けが高コストで予算が限られる</div><i></i><div><b>やったこと</b>情報量順の取得規則と最適な組み合わせを導出</div><i></i><div class="key"><b>結果</b>一部取得で効率の大半を回復できる</div></div>
+<details class="more"><summary>くわしく読む</summary><p>有限のクエリ予算下では、AI合成ラベルの情報量が最も高い個体から優先的に取得するウォーターフィリング規則に基づくクエリ戦略と、ゴールド標準ラベルとの最適な組み合わせにより、全件クエリ時の統計的効率の大部分を達成できる。そのため、大量の未ラベルデータへの全件AIラベル付けは大半が不要である。</p><dl class="flow"><div><dt>背景</dt><dd>ゴールド標準ラベルは希少である一方、画像やテキストなど非構造化データに対するAI合成ラベルの生成は高コストであり、予算制限下で「どの個体をクエリするか」と「合成ラベルをどう活用するか」が未解決であった。</dd></div><div><dt>手法</dt><dd>任意のクエリ戦略に対して、合成ラベルをゴールド標準と最適に拡張する方法を導出し、半パラメトリック効率限界を達成することを示した。さらに、最も情報量の高い個体を優先するウォーターフィリング規則という最適クエリ戦略を導出し、それに基づく推定量が最適な効率限界を達成することを証明した。</dd></div><div class="key"><dt>結果</dt><dd>クエリ予算と効率ゲインのトレードオフを定式化した。未ラベルデータのごく一部だけをクエリするだけで、全件クエリで得られる効率ゲインの大半を通常は回復できることを、理論、シミュレーション、およびリモートセンシングデータへの応用で示した。</dd></div><div><dt>示唆</dt><dd>全件クエリは過剰であり、効率を大きく損なわずにAIラベル生成コストを削減できる。必要な予算規模の目安も理論的に与えられるため、実務的な投資判断に役立つ。</dd></div></dl></details>
+<p class="src"><a href="https://arxiv.org/abs/2612.39758v1" target="_blank" rel="noopener noreferrer">Which Observations Should AI Label? Optimal Query Strategy for Optimal Statistical Inference</a><br>Jiawei Shan、Chi-Shian Dai、Jiwei Zhao・arXiv</p>
+</article>
+<footer class="foot"><p>出典は各論文のリンク。見出し・結論・図の文は自動生成です。</p><p>作成 2026-12-25 09:45</p></footer>
+</div>
+</body>
+</html>
